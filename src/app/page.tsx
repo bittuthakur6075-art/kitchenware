@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -8,22 +8,14 @@ import {
   ShieldCheck,
   Globe,
   Settings,
-  Truck,
   ArrowRight,
-  TrendingUp,
   TrendingDown,
   FileCheck,
-  Award,
   Palette,
   Factory,
-  PenTool,
-  Boxes,
   Clock,
   CheckCircle2,
   Star,
-  Quote,
-  Upload,
-  ClipboardCheck,
   Package,
   Hotel,
   UtensilsCrossed,
@@ -34,24 +26,23 @@ import {
   Ship,
   Store,
   Warehouse,
-  ChefHat
+  ChefHat,
+  FileText,
+  Download
 } from "lucide-react";
-import QuoteModal from "@/components/QuoteModal";
+import dynamic from "next/dynamic";
+const QuoteModal = dynamic(() => import("@/components/QuoteModal"), { ssr: false });
 
 export default function Home() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const [featuredImages, setFeaturedImages] = useState<Record<string, string>>({
-    "travel-mugs": "/products/WhatsApp Image 2025-12-22 at 7.26.58 PM.jpeg",
-    "vacuum-flasks": "/products/WhatsApp Image 2025-12-22 at 7.51.40 PM.jpeg",
-    "sports-bottles": "/products/WhatsApp Image 2025-12-22 at 7.50.17 PM.jpeg",
-    "oem": "/products/WhatsApp Image 2025-12-30 at 15.46.23.jpeg",
-    "lunch-boxes": "/products/kitchen/kitchen-(6).jpeg",
-    "food-storage": "/products/kitchen/kitchen-(30).jpeg",
-    "kitchen-accessories": "/products/kitchen/kitchen-(37).jpeg",
-    "home-storage": "/products/kitchen/kitchen-(22).jpeg",
-  });
+  const [dayOffset, setDayOffset] = useState(0);
 
   useEffect(() => {
+    setDayOffset(Math.floor(Date.now() / (1000 * 60 * 60 * 24)));
+  }, []);
+
+  // Rotate featured category images daily using a deterministic day offset
+  const featuredImages = useMemo<Record<string, string>>(() => {
     const travelMugsPool = [
       "/products/kitchen/kitchen-(1).jpeg",
       "/products/kitchen/kitchen-(2).jpeg",
@@ -60,18 +51,15 @@ export default function Home() {
       "/products/WhatsApp Image 2025-12-30 at 15.16.00 (1).jpeg",
       "/products/WhatsApp Image 2025-12-30 at 15.16.01 (1).jpeg"
     ];
-
     const flasksPool = [
       "/products/WhatsApp Image 2025-12-22 at 7.51.40 PM.jpeg",
       "/products/WhatsApp Image 2025-12-26 at 4.24.04 PM.jpeg"
     ];
-
     const sportsPool = [
       "/products/WhatsApp Image 2025-12-22 at 7.50.17 PM.jpeg",
       "/products/WhatsApp Image 2025-12-22 at 7.51.43 PM.jpeg",
       "/products/WhatsApp Image 2025-12-26 at 4.24.37 PM.jpeg"
     ];
-
     const oemPool = [
       "/products/WhatsApp Image 2025-12-30 at 15.46.23.jpeg",
       "/products/WhatsApp Image 2025-12-30 at 15.47.17.jpeg",
@@ -81,7 +69,6 @@ export default function Home() {
       "/products/kitchen/kitchen-(35).jpeg",
       "/products/kitchen/kitchen-(37).jpeg"
     ];
-
     const lunchBoxesPool = [
       "/products/kitchen/kitchen-(6).jpeg",
       "/products/kitchen/kitchen-(9).jpeg",
@@ -91,7 +78,6 @@ export default function Home() {
       "/products/kitchen/kitchen-(7).jpeg",
       "/products/kitchen/kitchen-(8).jpeg"
     ];
-
     const foodStoragePool = [
       "/products/kitchen/kitchen-(30).jpeg",
       "/products/kitchen/kitchen-(31).jpeg",
@@ -100,7 +86,6 @@ export default function Home() {
       "/products/kitchen/kitchen-(29).jpeg",
       "/products/kitchen/kitchen-(24).jpeg"
     ];
-
     const accessoriesPool = [
       "/products/kitchen/kitchen-(37).jpeg",
       "/products/kitchen/kitchen-(33).jpeg",
@@ -109,7 +94,6 @@ export default function Home() {
       "/products/kitchen/kitchen-(36).jpeg",
       "/products/kitchen/kitchen-(20).jpeg"
     ];
-
     const homeStoragePool = [
       "/products/kitchen/kitchen-(22).jpeg",
       "/products/kitchen/kitchen-(26).jpeg",
@@ -118,11 +102,7 @@ export default function Home() {
       "/products/kitchen/kitchen-(18).jpeg",
       "/products/kitchen/kitchen-(21).jpeg"
     ];
-
-    // Compute UTC day index to update automatically every 24 hours
-    const dayOffset = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-
-    setFeaturedImages({
+    return {
       "travel-mugs": travelMugsPool[dayOffset % travelMugsPool.length],
       "vacuum-flasks": flasksPool[dayOffset % flasksPool.length],
       "sports-bottles": sportsPool[dayOffset % sportsPool.length],
@@ -131,8 +111,8 @@ export default function Home() {
       "food-storage": foodStoragePool[dayOffset % foodStoragePool.length],
       "kitchen-accessories": accessoriesPool[dayOffset % accessoriesPool.length],
       "home-storage": homeStoragePool[dayOffset % homeStoragePool.length],
-    });
-  }, []);
+    };
+  }, [dayOffset]);
 
   // Animation variants
   const fadeIn = {
@@ -267,19 +247,20 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative font-sans bg-white">
+    <div className="relative font-sans bg-white gpu-accelerated">
       {/* 1. Hero Section */}
       <section className="relative min-h-[90vh] flex items-center bg-slate-950 text-white overflow-hidden py-20">
         {/* Background Image & Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=1920&q=80"
-            alt="Stainless steel kitchenware background"
+            src="/images/kitchenware_hero_bg.jpg"
+            alt="Premium custom stainless steel kitchenware background"
             fill
             priority
-            className="object-cover object-center opacity-45"
+            sizes="100vw"
+            className="object-cover object-center opacity-70"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-950/70 to-slate-950" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/50 to-slate-950/85" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -295,7 +276,7 @@ export default function Home() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
-                <span>INDIA'S TRUSTED B2B KITCHENWARE MANUFACTURER</span>
+                <span>INDIA&apos;S TRUSTED B2B KITCHENWARE MANUFACTURER</span>
               </div>
               
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
@@ -370,7 +351,7 @@ export default function Home() {
         </div>
       </section>
       {/* 4. Featured Product Categories */}
-      <section className="bg-slate-50 py-20 md:py-28 border-y border-slate-100">
+      <section className="bg-slate-50 py-20 md:py-28 border-y border-slate-100 lazy-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -409,7 +390,8 @@ export default function Home() {
               <motion.div
                 key={category.id}
                 variants={fadeIn}
-                className="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+                whileHover={{ y: -6, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
+                className="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden group transition-all duration-300 flex flex-col h-full"
               >
                 {/* Image */}
                 <div className="relative h-48 overflow-hidden bg-slate-100">
@@ -417,6 +399,7 @@ export default function Home() {
                     src={featuredImages[category.id] ?? category.img}
                     alt={category.title}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
@@ -465,7 +448,7 @@ export default function Home() {
       </section>
 
       {/* 4.2. Industries We Serve */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28 lazy-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary-light px-3 py-1.5 rounded-full">
@@ -508,7 +491,7 @@ export default function Home() {
       </section>
 
       {/* 4.3. How It Works */}
-      <section className="bg-slate-950 py-20 md:py-28 relative overflow-hidden">
+      <section className="bg-slate-950 py-20 md:py-28 relative overflow-hidden lazy-section">
         {/* Decorative dotted grid */}
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
 
@@ -536,7 +519,8 @@ export default function Home() {
               <motion.div
                 key={step.step}
                 variants={fadeIn}
-                className="relative bg-slate-900/60 border border-slate-800 rounded-2xl p-7 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300"
+                whileHover={{ y: -6, scale: 1.01, borderColor: "rgba(0, 176, 255, 0.4)" }}
+                className="relative bg-slate-900/60 border border-slate-800 rounded-2xl p-7 transition-all duration-300"
               >
                 {/* Connector arrow (desktop) */}
                 {idx < steps.length - 1 && (
@@ -561,7 +545,7 @@ export default function Home() {
       </section>
 
       {/* 4.5. The Ortex Advantage */}
-      <section className="bg-slate-50/50 py-20 border-b border-slate-100">
+      <section className="bg-slate-50/50 py-20 border-b border-slate-100 lazy-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -582,18 +566,18 @@ export default function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
           >
             {/* Card 1: OEM */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-blue-50 text-blue-500 rounded-2xl">
-                <Factory className="w-8 h-8" />
+              <div className="p-3 bg-blue-50 text-blue-500 rounded-2xl">
+                <Factory className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">OEM & white label manufacturing</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">OEM & white label manufacturing</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Complete manufacturing solutions under your brand name with full customization support
               </p>
             </motion.div>
@@ -601,13 +585,13 @@ export default function Home() {
             {/* Card 2: Bulk Production */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-emerald-50 text-emerald-500 rounded-2xl">
-                <Package className="w-8 h-8" />
+              <div className="p-3 bg-emerald-50 text-emerald-500 rounded-2xl">
+                <Package className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Bulk production capabilities</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">Bulk production capabilities</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Scalable production facilities to handle orders of any size with consistent quality
               </p>
             </motion.div>
@@ -615,13 +599,13 @@ export default function Home() {
             {/* Card 3: Quality Assurance */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-cyan-50 text-cyan-500 rounded-2xl">
-                <ShieldCheck className="w-8 h-8" />
+              <div className="p-3 bg-cyan-50 text-cyan-500 rounded-2xl">
+                <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Premium quality assurance</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">Premium quality assurance</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Rigorous quality control processes ensuring every product meets the highest standards
               </p>
             </motion.div>
@@ -629,26 +613,27 @@ export default function Home() {
             {/* Card 4: Competitive Pricing */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-green-50 text-green-500 rounded-2xl">
-                <TrendingDown className="w-8 h-8" />
+              <div className="p-3 bg-green-50 text-green-500 rounded-2xl">
+                <TrendingDown className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Competitive pricing</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">Competitive pricing</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Direct manufacturing advantages translate to cost-effective solutions for your business
               </p>
             </motion.div>
+
             {/* Card 5: Fast Turnaround */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-orange-50 text-orange-500 rounded-2xl">
-                <Clock className="w-8 h-8" />
+              <div className="p-3 bg-orange-50 text-orange-500 rounded-2xl">
+                <Clock className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Fast turnaround times</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">Fast turnaround times</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Efficient production workflows and dedicated teams ensure timely delivery of your orders
               </p>
             </motion.div>
@@ -656,13 +641,13 @@ export default function Home() {
             {/* Card 6: Global Export */}
             <motion.div
               variants={fadeIn}
-              className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4"
+              className="bg-white border border-slate-100 p-5 lg:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-3"
             >
-              <div className="p-4 bg-purple-50 text-purple-500 rounded-2xl">
-                <Globe className="w-8 h-8" />
+              <div className="p-3 bg-purple-50 text-purple-500 rounded-2xl">
+                <Globe className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Global export support</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 min-h-[40px] flex items-center justify-center">Global export support</h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
                 Comprehensive export services with worldwide shipping and documentation support
               </p>
             </motion.div>
@@ -682,8 +667,111 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Catalogs Section */}
+      <section id="catalogs" className="bg-slate-50 py-20 md:py-28 border-b border-slate-100 scroll-mt-20 lazy-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary-light px-3 py-1.5 rounded-full">
+              Product Catalogs
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Download Our <span className="font-serif italic font-normal text-primary">Latest Catalogs</span>
+            </h2>
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              Explore our complete range of premium kitchenware, insulated mugs, sports bottles, and bento lunch boxes. Download or view our price lists and catalogs.
+            </p>
+          </div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Catalog 1: General Product Catalog */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -6, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
+              className="bg-white border border-slate-100/80 rounded-3xl p-8 shadow-sm transition-all duration-300 flex flex-col justify-between space-y-6 group"
+            >
+              <div className="space-y-4">
+                <div className="p-4 bg-primary-light text-primary rounded-2xl w-14 h-14 flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
+                  <FileText className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">
+                  Ortex Product Catalog
+                </h3>
+                <p className="text-slate-500 text-sm leading-relaxed">
+                  Our comprehensive product catalog featuring high-grade stainless steel insulated travel mugs, vacuum flasks, sports bottles, home storage towers, and custom B2B/OEM branding capabilities.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <a
+                  href="/ortex-catalogue-01.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold text-center transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <span>Open & View</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="/ortex-catalogue-01.pdf"
+                  download="Ortex_Product_Catalog.pdf"
+                  className="flex-1 py-3 px-4 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-xl text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Catalog 2: Lunch Box Price List */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -6, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
+              className="bg-white border border-slate-100/80 rounded-3xl p-8 shadow-sm transition-all duration-300 flex flex-col justify-between space-y-6 group"
+            >
+              <div className="space-y-4">
+                <div className="p-4 bg-primary-light text-primary rounded-2xl w-14 h-14 flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
+                  <FileText className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">
+                  Ortex Lunch Box & Price List
+                </h3>
+                <p className="text-slate-500 text-sm leading-relaxed">
+                  Detailed catalog showing our collection of leakproof double-layer stainless steel bento lunch boxes, kids bento sets, food storage boxes, and corresponding wholesale pricing plans.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <a
+                  href="/10-ortex-lunch-box-with-price.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold text-center transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <span>Open & View</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="/10-ortex-lunch-box-with-price.pdf"
+                  download="10_Ortex_Lunch_Box_With_Price.pdf"
+                  className="flex-1 py-3 px-4 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-xl text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* 4.6. Complete Business Solutions (Our Services) */}
-      <section className="bg-white py-20 md:py-28 border-b border-slate-100">
+      <section className="bg-white py-20 md:py-28 border-b border-slate-100 lazy-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">

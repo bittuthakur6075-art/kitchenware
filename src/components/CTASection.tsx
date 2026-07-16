@@ -8,13 +8,11 @@ export default function CTASection() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           {/* Text Content */}
           <div className="max-w-2xl flex-1 text-center md:text-left space-y-4">
-            <h2 className="text-4xl md:text-5xl font-normal leading-tight tracking-tight">
-              Your brand. Our floor.
-              <br />
-              One order away.
+            <h2 className="text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+              Ready to Order in Bulk?
             </h2>
             <p className="text-blue-100 text-sm md:text-base leading-relaxed">
-              Get a volume-tiered quote with a clear GST breakdown in minutes. Factory-direct pricing, no middleman markup.
+              Get competitive wholesale pricing, dedicated support, and private label manufacturing options for your business.
             </p>
           </div>
 

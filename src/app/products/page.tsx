@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Filter, Layers, HelpCircle, FileSpreadsheet, X, ZoomIn, ArrowRight } from "lucide-react";
-import QuoteModal from "@/components/QuoteModal";
+import { Search, HelpCircle, X, ZoomIn, ArrowRight, Download } from "lucide-react";
+import dynamic from "next/dynamic";
+const QuoteModal = dynamic(() => import("@/components/QuoteModal"), { ssr: false });
 
 // EASY IMAGE REPLACEMENT: Replace these Unsplash URLs with your own product photo URLs.
 const PRODUCTS_DATA = [
@@ -221,35 +222,28 @@ const CATEGORIES = [
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filteredProducts, setFilteredProducts] = useState(PRODUCTS_DATA);
   const [selectedProduct, setSelectedProduct] = useState("");
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [previewProduct, setPreviewProduct] = useState<typeof PRODUCTS_DATA[0] | null>(null);
 
-  // Filter products when search query or active category changes
-  useEffect(() => {
-    let result = PRODUCTS_DATA;
+  // Filter products inline during rendering
+  const filteredProducts = PRODUCTS_DATA.filter((p) => {
+    const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+    const matchesSearch =
+      searchQuery.trim() === "" ||
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
-    if (activeCategory !== "all") {
-      result = result.filter((p) => p.category === activeCategory);
-    }
 
-    if (searchQuery.trim() !== "") {
-      result = result.filter(
-        (p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.desc.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    setFilteredProducts(result);
-  }, [activeCategory, searchQuery]);
 
   // Handle direct hash navigation if user clicks a category from homepage
   useEffect(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash.replace("#", "");
       if (hash && CATEGORIES.some((c) => c.id === hash)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setActiveCategory(hash);
       }
     }
@@ -288,6 +282,24 @@ export default function ProductsPage() {
           <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
             Discover premium-quality kitchenware products manufactured for bulk orders. We offer durable, stylish, and reliable solutions for wholesalers, distributors, retailers, hotels, restaurants, and corporate buyers.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="/ortex-catalogue-01.pdf"
+              download="Ortex_Product_Catalog.pdf"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark bg-primary-light/60 hover:bg-primary-light px-4 py-2.5 rounded-full transition-colors cursor-pointer shadow-sm hover:shadow"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Product Catalog</span>
+            </a>
+            <a
+              href="/10-ortex-lunch-box-with-price.pdf"
+              download="10_Ortex_Lunch_Box_With_Price.pdf"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark bg-primary-light/60 hover:bg-primary-light px-4 py-2.5 rounded-full transition-colors cursor-pointer shadow-sm hover:shadow"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Lunch Box Price List</span>
+            </a>
+          </div>
         </div>
 
         {/* Filter & Search Bar Area */}
@@ -338,8 +350,9 @@ export default function ProductsPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
+                  whileHover={{ y: -6, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08)" }}
                   key={product.id}
-                  className="bg-white border border-slate-100/80 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full group cursor-pointer"
+                  className="bg-white border border-slate-100/80 rounded-2xl shadow-sm overflow-hidden flex flex-col h-full group cursor-pointer transition-all duration-300"
                   onClick={() => setPreviewProduct(product)}
                 >
                   {/* Image Container */}
@@ -348,11 +361,10 @@ export default function ProductsPage() {
                       src={product.image}
                       alt={product.name}
                       fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-slate-900/85 backdrop-blur text-white px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider">
-                      {CATEGORY_LABELS[product.category] ?? product.category}
-                    </div>
+
                     {/* Zoom hint */}
                     <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-all duration-300 flex items-center justify-center">
                       <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg" />
@@ -390,7 +402,7 @@ export default function ProductsPage() {
               <HelpCircle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-slate-800">No specifications found</h3>
               <p className="text-xs text-slate-500 mt-1 px-4">
-                We couldn't find any products matching your query. Please clear your search filter or select another category.
+                We couldn&apos;t find any products matching your query. Please clear your search filter or select another category.
               </p>
             </motion.div>
           )}
@@ -425,14 +437,10 @@ export default function ProductsPage() {
                   src={previewProduct.image}
                   alt={previewProduct.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-contain p-4"
                 />
-                {/* Top bar: badge + close */}
-                <div className="absolute top-4 left-4">
-                  <span className="bg-slate-900/85 backdrop-blur text-white px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider">
-                    {CATEGORY_LABELS[previewProduct.category] ?? previewProduct.category}
-                  </span>
-                </div>
+
                 <div className="absolute top-3 right-3">
                   <button
                     onClick={() => setPreviewProduct(null)}

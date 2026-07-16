@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, CheckCircle2, MessageSquare, Phone, Mail } from "lucide-react";
+import { X, Send, CheckCircle2, Phone, Mail } from "lucide-react";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -22,29 +22,50 @@ export default function QuoteModal({ isOpen, onClose, selectedProduct = "" }: Qu
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call for static site
-    setTimeout(() => {
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          company: formData.company,
+          email: formData.email,
+          phone: formData.phone,
+          message: `Product: ${formData.product}\nQuantity: ${formData.quantity}\n\n${formData.message}`,
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setTimeout(() => {
+          setIsSubmitted(false);
+          setFormData({
+            name: "",
+            company: "",
+            email: "",
+            phone: "",
+            product: "General Inquiry",
+            quantity: "",
+            message: "",
+          });
+          onClose();
+        }, 3000);
+      } else {
+        const data = await response.json();
+        setSubmitError(data.error || "Failed to submit enquiry. Please try again.");
+      }
+    } catch {
+      setSubmitError("Server is currently unreachable. Please try again later.");
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-      // Reset form after a delay and close
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setFormData({
-          name: "",
-          company: "",
-          email: "",
-          phone: "",
-          product: "General Inquiry",
-          quantity: "",
-          message: "",
-        });
-        onClose();
-      }, 3000);
-    }, 1500);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -82,11 +103,11 @@ export default function QuoteModal({ isOpen, onClose, selectedProduct = "" }: Qu
                 <X className="w-5 h-5" />
               </button>
               <span className="text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">
-                B2B Bulk Quotation
+                B2B Sourcing Portal
               </span>
-              <h3 className="text-2xl font-bold mt-2">Request Commercial Quote</h3>
+              <h3 className="text-2xl font-bold mt-2">Custom Manufacturing & Volume Quote</h3>
               <p className="text-white/80 text-sm mt-1">
-                Provide your requirements below and our sales engineering team will get back to you with custom pricing in 24 hours.
+                Submit your specifications below. Our engineering and sourcing teams will analyze your requirements and deliver a customized quote within 24 hours.
               </p>
             </div>
 
@@ -233,6 +254,12 @@ export default function QuoteModal({ isOpen, onClose, selectedProduct = "" }: Qu
                       placeholder="Please specify sizes, material grades, customized branding, or custom packaging requirements..."
                     />
                   </div>
+
+                  {submitError && (
+                    <div className="p-3 bg-rose-50 text-rose-600 border border-rose-100 rounded-lg text-xs font-semibold">
+                      {submitError}
+                    </div>
+                  )}
 
                   <div className="pt-2">
                     <button

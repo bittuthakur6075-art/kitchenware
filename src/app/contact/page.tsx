@@ -5,6 +5,19 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MessageSquare, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 
 export default function ContactPage() {
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -14,19 +27,30 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setTimeout(() => {
-        setIsSubmitted(false);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setIsSubmitted(true);
         setFormData({
           name: "",
           company: "",
@@ -34,44 +58,71 @@ export default function ContactPage() {
           phone: "",
           message: "",
         });
-      }, 4000);
-    }, 1500);
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 6000);
+      } else {
+        setSubmitError(data.error || "Failed to submit enquiry. Please try again.");
+      }
+    } catch (err) {
+      console.error("Submission error:", err);
+      setSubmitError("Server is currently unreachable. Please check your connection or contact us directly via email/phone.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-white min-h-screen py-16 md:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-slate-50/50 min-h-screen py-16 md:py-24 relative overflow-hidden gpu-accelerated">
+      {/* Decorative background glows */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-light/40 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-100/30 rounded-full blur-3xl pointer-events-none translate-y-1/2" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Page Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary-light px-3 py-1.5 rounded-full">
-            Commercial Support
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Contact Our Sales Office
-          </h1>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Get in touch with our global export desk or request factory tours. Our engineering team is available for custom blueprint assessments.
-          </p>
-        </div>
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+        >
+          <motion.span variants={fadeIn} className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary-light px-3.5 py-1.5 rounded-full shadow-sm">
+            Global B2B Sourcing
+          </motion.span>
+          <motion.h1 variants={fadeIn} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none">
+            Partner with Our <span className="font-serif italic font-normal text-primary">Sourcing Desk</span>
+          </motion.h1>
+          <motion.p variants={fadeIn} className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            Coordinate with our project engineers for high-volume custom manufacturing. Connect with us to initiate custom blueprint evaluations, request OEM production schedules, or plan factory audits.
+          </motion.p>
+        </motion.div>
 
         {/* Info & Form Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
           
           {/* Info Side */}
-          <div className="lg:col-span-5 space-y-8">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-5 space-y-8"
+          >
             <div className="space-y-4">
-              <h2 className="text-2xl font-bold text-slate-900">Direct Sourcing Lines</h2>
-              <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                Connect with our managers directly for price sheets, OEM molding schedules, and logistics planning.
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Direct Sourcing & OEM Support</h2>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                Establish a direct connection with our project managers to request volume price sheets, coordinate OEM tooling schedules, or plan worldwide freight logistics.
               </p>
             </div>
 
             {/* Cards */}
             <div className="space-y-4">
               {/* Phone */}
-              <div className="flex items-start gap-4 p-5 bg-slate-50 border border-slate-100 rounded-2xl">
-                <div className="p-2.5 bg-white rounded-lg shadow-sm text-primary border border-slate-100">
+              <motion.div 
+                whileHover={{ y: -4, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)" }}
+                className="flex items-start gap-4 p-5 bg-white border border-slate-100 rounded-3xl shadow-sm transition-all duration-300"
+              >
+                <div className="p-3 bg-blue-50 text-blue-500 rounded-2xl">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
@@ -85,11 +136,14 @@ export default function ContactPage() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Email */}
-              <div className="flex items-start gap-4 p-5 bg-slate-50 border border-slate-100 rounded-2xl">
-                <div className="p-2.5 bg-white rounded-lg shadow-sm text-primary border border-slate-100">
+              <motion.div 
+                whileHover={{ y: -4, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)" }}
+                className="flex items-start gap-4 p-5 bg-white border border-slate-100 rounded-3xl shadow-sm transition-all duration-300"
+              >
+                <div className="p-3 bg-cyan-50 text-cyan-500 rounded-2xl">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
@@ -101,12 +155,14 @@ export default function ContactPage() {
                     sales@ortexindustries.in
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* WhatsApp */}
-              <div className="flex items-start gap-4 p-5 bg-slate-50 border border-slate-100 rounded-2xl">
-                <div className="p-2.5 bg-white rounded-lg shadow-sm text-primary border border-slate-100">
-                  {/* WhatsApp SVG / Lucide Icon */}
+              <motion.div 
+                whileHover={{ y: -4, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)" }}
+                className="flex items-start gap-4 p-5 bg-white border border-slate-100 rounded-3xl shadow-sm transition-all duration-300"
+              >
+                <div className="p-3 bg-emerald-50 text-emerald-500 rounded-2xl">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
@@ -120,28 +176,57 @@ export default function ContactPage() {
                     +91 9211947188 (Chat Now)
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
-
+              {/* Office Address */}
+              <motion.div 
+                whileHover={{ y: -4, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)" }}
+                className="flex items-start gap-4 p-5 bg-white border border-slate-100 rounded-3xl shadow-sm transition-all duration-300"
+              >
+                <div className="p-3 bg-amber-50 text-amber-500 rounded-2xl">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-slate-800 text-sm">Head Office Address</h4>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                    Ortex Industries Private Limited<br />
+                    Delhi, India
+                  </p>
+                </div>
+              </motion.div>
 
               {/* Hours */}
-              <div className="flex items-start gap-4 p-5 bg-slate-50 border border-slate-100 rounded-2xl">
-                <div className="p-2.5 bg-white rounded-lg shadow-sm text-primary border border-slate-100">
+              <motion.div 
+                whileHover={{ y: -4, scale: 1.01, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)" }}
+                className="flex items-start gap-4 p-5 bg-white border border-slate-100 rounded-3xl shadow-sm transition-all duration-300"
+              >
+                <div className="p-3 bg-orange-50 text-orange-500 rounded-2xl">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-bold text-slate-800 text-sm">Office Hours</h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 font-medium">
                     Monday – Saturday: 09:00 AM – 06:30 PM (IST)
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Form Side */}
-          <div className="lg:col-span-7 bg-white border border-slate-100 shadow-xl rounded-2xl p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">Send B2B Enquiry</h2>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-7 bg-white/80 backdrop-blur-md border border-slate-100 shadow-2xl rounded-3xl p-8 lg:p-10 relative overflow-hidden"
+          >
+            {/* Top accent line */}
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary to-cyan-500" />
+            
+            <h2 className="text-2xl font-extrabold text-slate-900 mb-2">Request a Commercial Quote</h2>
+            <p className="text-slate-500 text-xs sm:text-sm mb-8">
+              Submit your production requirements below. Our dedicated engineering desk will analyze your specifications to deliver a custom quote and blueprint assessment within 24 hours.
+            </p>
 
             {isSubmitted ? (
               <motion.div
@@ -149,17 +234,19 @@ export default function ContactPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center justify-center py-16 text-center"
               >
-                <CheckCircle2 className="w-16 h-16 text-primary mb-4 stroke-[1.5]" />
-                <h4 className="text-2xl font-bold text-slate-800">Inquiry Received</h4>
-                <p className="text-slate-600 mt-2 max-w-sm text-xs sm:text-sm leading-relaxed">
-                  Thank you, <span className="font-semibold text-slate-850">{formData.name}</span>. Your enquiry has been received. Our export manager will contact you at <span className="font-semibold">{formData.email}</span> shortly.
+                <div className="p-4 bg-emerald-50 text-emerald-500 rounded-full mb-4">
+                  <CheckCircle2 className="w-16 h-16 stroke-[1.5]" />
+                </div>
+                <h4 className="text-2xl font-bold text-slate-800">Inquiry Received Successfully</h4>
+                <p className="text-slate-600 mt-3 max-w-sm text-xs sm:text-sm leading-relaxed">
+                  Thank you, <span className="font-semibold text-slate-900">{formData.name}</span>. Your enquiry has been received. Our export manager will contact you at <span className="font-semibold text-primary">{formData.email}</span> shortly.
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="name" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                       Your Name *
                     </label>
                     <input
@@ -169,12 +256,12 @@ export default function ContactPage() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white transition-all"
+                      className="w-full px-4 py-3 bg-slate-50/60 border border-slate-200/80 rounded-xl text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all duration-200"
                       placeholder="e.g. Robert Smith"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="company" className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="company" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                       Company Name *
                     </label>
                     <input
@@ -184,15 +271,15 @@ export default function ContactPage() {
                       required
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white transition-all"
+                      className="w-full px-4 py-3 bg-slate-50/60 border border-slate-200/80 rounded-xl text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all duration-200"
                       placeholder="e.g. CaterCorp Ltd."
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="email" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                       Business Email *
                     </label>
                     <input
@@ -202,12 +289,12 @@ export default function ContactPage() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white transition-all"
+                      className="w-full px-4 py-3 bg-slate-50/60 border border-slate-200/80 rounded-xl text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all duration-200"
                       placeholder="robert@catercorp.com"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="phone" className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="phone" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                       Phone Number *
                     </label>
                     <input
@@ -217,14 +304,14 @@ export default function ContactPage() {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white transition-all"
+                      className="w-full px-4 py-3 bg-slate-50/60 border border-slate-200/80 rounded-xl text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all duration-200"
                       placeholder="e.g. +1 (555) 123-4567"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                <div className="space-y-1.5">
+                  <label htmlFor="message" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                     Message / Specifications *
                   </label>
                   <textarea
@@ -234,15 +321,21 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white transition-all resize-none"
+                    className="w-full px-4 py-3 bg-slate-50/60 border border-slate-200/80 rounded-xl text-slate-800 text-xs focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all duration-200 resize-none"
                     placeholder="Provide details of your custom requirements, estimated target prices, or delivery timeline requests..."
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-4 bg-rose-50 text-rose-600 border border-rose-100 rounded-xl text-xs font-semibold animate-fadeIn">
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 bg-primary hover:bg-primary-dark text-white rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all disabled:opacity-85 cursor-pointer group"
+                  className="w-full py-4 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all duration-200 disabled:opacity-85 cursor-pointer group"
                 >
                   {isSubmitting ? (
                     <>
@@ -255,17 +348,15 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      Send Message
+                      <span>Send B2B Enquiry</span>
                     </>
                   )}
                 </button>
               </form>
             )}
-          </div>
+          </motion.div>
+
         </div>
-
-
-
       </div>
     </div>
   );

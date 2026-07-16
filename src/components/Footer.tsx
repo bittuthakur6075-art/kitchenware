@@ -22,6 +22,7 @@ export default function Footer() {
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "Products Showcase", href: "/products" },
+    { name: "Product Catalogs", href: "/#catalogs" },
     { name: "About Company", href: "/about" },
     { name: "Contact & Location", href: "/contact" },
   ];
@@ -136,9 +137,8 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <span>
-                  Ortex Industries Pvt. Ltd.<br />
-                  Industrial Manufacturing Area,<br />
-                  Delhi-NCR, India
+                  Ortex Industries Private Limited<br />
+                  Delhi
                 </span>
               </li>
               <li className="flex items-center gap-3">
