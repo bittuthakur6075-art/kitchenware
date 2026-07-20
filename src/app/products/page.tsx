@@ -9,214 +9,1715 @@ const QuoteModal = dynamic(() => import("@/components/QuoteModal"), { ssr: false
 
 // EASY IMAGE REPLACEMENT: Replace these Unsplash URLs with your own product photo URLs.
 const PRODUCTS_DATA = [
-  // 1. Travel Mugs
   {
-    id: "insulated-mug-active",
-    name: "Active Insulated Coffee Mug",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.26.58 PM.jpeg",
-    desc: "Vacuum-insulated travel mug with standard secure lid. Dual insulation keeps coffee hot for 6 hours.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "450 ml", type: "Vacuum Insulated", weight: "280g" }
+    id: "kitchen-2",
+    name: "Ortex Brown Drawer (5 Layer)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(2).jpeg",
+    desc: "Premium multi-layer modular drawer cabinet. Durable plastic structure ideal for home, office, and kitchen organization.",
+    specs: {"pages":"3 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "office-mug-thermal",
-    name: "Executive Office Thermal Mug",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.51.41 PM (1).jpeg",
-    desc: "Bespoke workspace desk mug with splashproof slide lid. Comfortable ergonomic handle.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "400 ml", lid: "Slide-Open PP", handle: "Ergonomic Grip" }
+    id: "kitchen-3",
+    name: "Ortex Brown Multi Drawer",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(3).jpeg",
+    desc: "Multi-layered storage rack with individual drawers. Excellent space-saving solution with a modern brown finish.",
+    specs: {"pages":"4 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "commuter-tumbler",
-    name: "Commuter Series Thermal Tumbler",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.51.41 PM.jpeg",
-    desc: "Car cup-holder friendly double-walled insulated coffee mug. Scratch-resistant matte outer finish.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "500 ml", fit: "Standard Auto Cup Holder", lid: "Leakproof Screw Lid" }
+    id: "kitchen-4",
+    name: "Ortex A4 Size Drawer",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(4).jpeg",
+    desc: "Compact vertical desk drawer organizer for documents, stationery, and small office accessories.",
+    specs: {"pages":"5 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "espresso-cup-insulated",
-    name: "Insulated Double-Walled Espresso Cup",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.15.59.jpeg",
-    desc: "Compact double-walled cup for espresso and short coffee servings. Maintains perfect brewing temperature.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "180 ml", design: "Stackable Compact", exterior: "Thermal Cool-touch" }
+    id: "kitchen-5",
+    name: "Ortex Stone Gray Drawer (Multi-Color)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(5).jpeg",
+    desc: "Modular cabinet with stone-textured drawer panels in vibrant multi-colors. Durable and stylish.",
+    specs: {"pages":"6 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "urban-travel-mug",
-    name: "Urban Travel Insulated Mug",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.16.00 (1).jpeg",
-    desc: "Premium urban travel mug with silicone comfort sleeve. One-handed push-button sip system.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "350 ml", lid: "Push-Button Autoclose", sleeve: "Non-slip Silicone" }
+    id: "kitchen-6",
+    name: "Ortex Brown Cream Drawer",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(6).jpeg",
+    desc: "Double-tone brown and cream drawer cabinet. Premium finish for home storage and organization.",
+    specs: {"pages":"7 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "sleek-coffee-tumbler",
-    name: "Sleek Coffee Shop Tumbler",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.16.00.jpeg",
-    desc: "Reusable double-walled insulation mug for cafes. Fits standard commercial coffee machine outlets.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "300 ml", height: "125 mm", diameter: "85 mm" }
+    id: "kitchen-7",
+    name: "Ortex Black & White Drawer",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(7).jpeg",
+    desc: "Classic black and white modular drawer chest. Sleek design for bedroom, office, and living spaces.",
+    specs: {"pages":"8 of 40","masterPack":"12 pcs"}
   },
   {
-    id: "wide-mouth-tumbler",
-    name: "Wide-Mouth Insulated Travel Tumbler",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.16.01 (1).jpeg",
-    desc: "Wide top opening for easy cleaning and ice cube insertion. Leakproof cap with carabiner loop.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "500 ml", mouthWidth: "54 mm", lidType: "Carabiner Handle Lid" }
+    id: "kitchen-8",
+    name: "Little Champ Study Table (Big Size)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(8).jpeg",
+    desc: "Durable kids study table. Spacious surface area with built-in utility compartments. Master pack contains 12 pcs.",
+    specs: {"pages":"9 of 40","size":"60 x 82 x 33 cm","masterPack":"12 pcs"}
   },
   {
-    id: "ergonomic-coffee-cup",
-    name: "Ergonomic Insulated Coffee Cup",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.16.01.jpeg",
-    desc: "Designed with a secure grip contour. BPA-free food-safe materials throughout. Hot for 4 hours.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "380 ml", safety: "BPA-Free, Phthalate-Free", grip: "Contoured Waist" }
+    id: "kitchen-9",
+    name: "Ortex Bucket Mop (Steel Jali / Plastic Jali)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(9).jpeg",
+    desc: "Premium spin bucket mop with a heavy-duty wringer. Easy-to-use manual spin mechanism for dry/wet use.",
+    specs: {"pages":"10 of 40","masterPack":"18 pcs"}
   },
   {
-    id: "ss-commuter-cup",
-    name: "Stainless Steel Commuter Cup",
-    category: "travel-mugs",
-    image: "/products/WhatsApp Image 2025-12-30 at 15.16.02.jpeg",
-    desc: "Unbreakable metal travel mug with clear acrylic lid. Perfect for daily office transit.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "400 ml", lid: "Clear View Tritan", base: "Silicone Coaster Base" }
+    id: "kitchen-10",
+    name: "Ortex Folding Stool (Multiple Sizes)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(10).jpeg",
+    desc: "Picnic and home folding stool available in 7, 12, and 18-inch variants. Picnic Round and Picnic Square designs.",
+    specs: {"pages":"11 of 40","masterPack":"30-68 pcs"}
   },
-
-  // 2. Vacuum Flasks
   {
-    id: "vacuum-bottle-classic",
-    name: "Classic Thermal Vacuum Bottle",
+    id: "kitchen-11",
+    name: "Ortex Dori Chopper (450ml / 1000ml)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(11).jpeg",
+    desc: "Manual pull-string food chopper. Fast, efficient chopping for vegetables, herbs, and nuts. Square and round versions.",
+    specs: {"pages":"12 of 40","capacities":"450ml, 1000ml, 600ml, 1100ml"}
+  },
+  {
+    id: "kitchen-12",
+    name: "Ortex Push Chopper Square (650ml / 1150ml)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(12).jpeg",
+    desc: "Premium manual press-down chopper. Dual-action blades for quick vegetable prep. Master pack contains 144-216 pcs.",
+    specs: {"pages":"13 of 40","capacity":"650ml / 1150ml"}
+  },
+  {
+    id: "kitchen-13",
+    name: "Ortex Push Chopper Round (500ml / 1000ml)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(13).jpeg",
+    desc: "Classic round push chopper with an ergonomic plunger. Easy cleaning and storage.",
+    specs: {"pages":"14 of 40","capacity":"500ml / 1000ml"}
+  },
+  {
+    id: "kitchen-14",
+    name: "Ortex Square Chopper (750ml / 1100ml / 1200ml)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(14).jpeg",
+    desc: "Large capacity manual food chopper with stainless steel blades and anti-skid base.",
+    specs: {"pages":"15 of 40","capacity":"750ml / 1100ml / 1200ml"}
+  },
+  {
+    id: "kitchen-20",
+    name: "Ortex Masala Box Series (Revolving / Square / Round)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(20).jpeg",
+    desc: "Revolving spice organizer with individual cups. Rajwadi, Square, and Round designs with transparent lids.",
+    specs: {"pages":"21 of 40","design":"Revolving / Square / Round / Rajwadi"}
+  },
+  {
+    id: "kitchen-21",
+    name: "Ortex Marvela Dry Fruit Box",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(21).jpeg",
+    desc: "Premium dry fruit serving tray. Marvela Square, Marvela Round, and Rajwadi jar set configurations.",
+    specs: {"pages":"22 of 40","options":"Marvela Square / Marvela Round / Rajwadi Jar"}
+  },
+  {
+    id: "kitchen-27",
+    name: "Ortex Veg. Cutter & Nicer Dicer (13 in 1)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(27).jpeg",
+    desc: "All-in-one vegetable dicer, slicer, and mandoline. Knife cutter, wooden mesar, and 2-in-1 veg cutters.",
+    specs: {"pages":"28 of 40","features":"13-in-1 Nicer Dicer, Grater, Slicer"}
+  },
+  {
+    id: "kitchen-29",
+    name: "Ortex Oil Pump (Steel / Plastic) & Apple Cutter",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(29).jpeg",
+    desc: "Heavy-duty steel/plastic oil siphon pump and high-grade plastic apple corer/slicer tool.",
+    specs: {"pages":"30 of 40","masterPack":"216-324 pcs"}
+  },
+  {
+    id: "kitchen-32",
+    name: "Ortex Potato Chipser & Chilli Cutter",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(32).jpeg",
+    desc: "Commercial-grade potato french fry cutter and premium dry fruit/chilli mincer tools.",
+    specs: {"pages":"33 of 40","tools":"Potato Chipser, Dry Fruit Cutter, Chilli Cutter"}
+  },
+  {
+    id: "kitchen-36",
+    name: "Ortex Oil Dispenser Series (Indie / Silk / Regular)",
+    category: "kitchen-accessories",
+    image: "/products/kitchen/kitchen-(36).jpeg",
+    desc: "High-quality oil and liquid pourer bottle with an airtight flip lid. Indie and Silk designs available.",
+    specs: {"pages":"37 of 40","capacity":"500ml / 650ml / 1000ml"}
+  },
+  {
+    id: "kitchen-15",
+    name: "Ortex Bento & Baby Lunch Box Series",
+    category: "lunch-boxes",
+    image: "/products/kitchen/kitchen-(15).jpeg",
+    desc: "Leakproof multi-compartment lunch box. Includes Bento, Baby, Divine, and Ben Duck designs.",
+    specs: {"pages":"16 of 40","types":"Bento / The Lunch Box / Baby / Divine / Ben Duck"}
+  },
+  {
+    id: "kitchen-16",
+    name: "Ortex Tasty & Tokyo Lunch Box Series",
+    category: "lunch-boxes",
+    image: "/products/kitchen/kitchen-(16).jpeg",
+    desc: "Durable school and office bento box. Tasty, Tokyo, and Quick Bite lunch box configurations.",
+    specs: {"pages":"17 of 40","capacity":"900ml / 1200ml"}
+  },
+  {
+    id: "kitchen-17",
+    name: "Ortex Double Decor Yummy Lunch Box Set",
+    category: "lunch-boxes",
+    image: "/products/kitchen/kitchen-(17).jpeg",
+    desc: "Two-tier lunch box with insulated layer. Includes Tiffin Round/Capsule bag and heavy tiffin boxes.",
+    specs: {"pages":"18 of 40","options":"Yummy Double Decor / Capsule Bag / Round Bag"}
+  },
+  {
+    id: "kitchen-18",
+    name: "Ortex Easy Lunch Box (Steel Inner) & Buddy Lunch Box",
+    category: "lunch-boxes",
+    image: "/products/kitchen/kitchen-(18).jpeg",
+    desc: "Hygiene-first lunch box with a stainless steel inner tray and airtight lock. Buddy, Classy, and Spicey Bite options.",
+    specs: {"pages":"19 of 40","models":"Easy Steel / Buddy / Classy / Spicey Bite"}
+  },
+  {
+    id: "kitchen-19",
+    name: "Ortex Canva (2 Layer) & Steelo Lunch Box Series",
+    category: "lunch-boxes",
+    image: "/products/kitchen/kitchen-(19).jpeg",
+    desc: "Double-layer lunch box with insulated carry bag. Steelo and Tokyo Steel lunch box models.",
+    specs: {"pages":"20 of 40","designs":"Canva 2 Layer / Tokyo Steel / Steelo / Super"}
+  },
+  {
+    id: "kitchen-33",
+    name: "Ortex Food Container & Orion Container Series",
+    category: "food-storage",
+    image: "/products/kitchen/kitchen-(33).jpeg",
+    desc: "Food storage canisters with airtight lock lids. Orion Container 2 pcs / 3 pcs combos (500ml, 1000ml).",
+    specs: {"pages":"34 of 40","capacity":"500ml / 800ml / 1000ml / 1600ml"}
+  },
+  {
+    id: "kitchen-34",
+    name: "Ortex Lock & Seal & Feelfresh Container Set",
+    category: "food-storage",
+    image: "/products/kitchen/kitchen-(34).jpeg",
+    desc: "4-way leakproof lock containers. Feelfresh 3-piece sets and 4-section square containers.",
+    specs: {"pages":"35 of 40","sets":"Lock & Seal 2/3 pcs, Feelfresh 3 pcs"}
+  },
+  {
+    id: "kitchen-35",
+    name: "Ortex Kitkat Container Set & Jelly Bottle",
+    category: "food-storage",
+    image: "/products/kitchen/kitchen-(35).jpeg",
+    desc: "Ribbed dry food storage containers (600ml, 1100ml) and transparent Jelly water bottles.",
+    specs: {"pages":"36 of 40","quantity":"2 pcs / 4 pcs sets"}
+  },
+  {
+    id: "kitchen-22",
+    name: "Ortex Insulated Coffee Mug Series (300ml / 200ml)",
+    category: "travel-mugs",
+    image: "/products/kitchen/kitchen-(22).jpeg",
+    desc: "Double-walled coffee mugs. Includes Coffee Mug Happy, Coffee Mug Pop, and Maggie Bowls.",
+    specs: {"pages":"23 of 40","capacity":"200ml / 300ml"}
+  },
+  {
+    id: "kitchen-23",
+    name: "Ortex Aqua Jug (Nion / Reflect / Mocktail)",
     category: "vacuum-flasks",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.51.40 PM.jpeg",
-    desc: "Sleek double-walled insulation sports flask. Engineered to prevent outer surface condensation.",
-    specs: { grade: "SUS 304 (18/8)", capacity: "600 ml", retention: "Hot 12h / Cold 24h", base: "Non-slip" }
+    image: "/products/kitchen/kitchen-(23).jpeg",
+    desc: "Large capacity plastic serving jug (1800ml/2000ml). Nion, Reflect, Mocktail Square, and Carnival Round.",
+    specs: {"pages":"24 of 40","capacity":"1800ml / 2000ml"}
   },
   {
-    id: "vacuum-bottle-minimal",
-    name: "Minimalist Brushed Steel Flask",
+    id: "kitchen-24",
+    name: "Ortex Insulated Water Jug Series",
     category: "vacuum-flasks",
-    image: "/products/WhatsApp Image 2025-12-26 at 4.24.04 PM.jpeg",
-    desc: "Pure stainless steel finish vacuum bottle. Eco-friendly, chemical-free, electro-polished interior.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "500 ml", finish: "Brushed Matte", seal: "Food-grade Silicone" }
-  },
-
-  // 3. Sports Bottles
-  {
-    id: "sports-flask-rugged",
-    name: "Rugged Outdoor Sports Flask",
-    category: "sports-bottles",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.50.17 PM.jpeg",
-    desc: "Heavy-duty thermal flask featuring a textured outer grip and premium strap. Impact resistant.",
-    specs: { grade: "SUS 304 (18/8)", capacity: "750 ml", strap: "High-Strength Nylon", coating: "Powder Coated" }
+    image: "/products/kitchen/kitchen-(24).jpeg",
+    desc: "High-retention thermal water jug with dispenser tap and carry handle. Keeps drinks cold for 12 hours.",
+    specs: {"pages":"25 of 40","capacity":"2.5L / 4L / 5.5L / 7.5L / 18L"}
   },
   {
-    id: "sports-flask-adventure",
-    name: "Adventure Series Insulated Flask",
+    id: "kitchen-25",
+    name: "Ortex Insulated Water Bottle Series",
     category: "sports-bottles",
-    image: "/products/WhatsApp Image 2025-12-22 at 7.51.43 PM.jpeg",
-    desc: "High capacity thermal bottle with integrated loop cap. Ideal for hiking, gym, and outdoor travel.",
-    specs: { grade: "SUS 304 / 316", capacity: "1000 ml", cap: "Leakproof Loop Cap", finish: "Brushed Steel" }
+    image: "/products/kitchen/kitchen-(25).jpeg",
+    desc: "Durable double-walled sports flask. Condensation-free powder-coated surface.",
+    specs: {"pages":"26 of 40","capacity":"500ml / 1000ml / 1100ml / 1400ml / 1700ml"}
   },
   {
-    id: "sports-flask-tactical",
-    name: "Tactical Outdoors Sports Flask",
-    category: "sports-bottles",
-    image: "/products/WhatsApp Image 2025-12-26 at 4.24.37 PM.jpeg",
-    desc: "All-terrain double-walled thermal flask with carry ring. Superior scratch-guard exterior.",
-    specs: { grade: "SUS 304 Stainless Steel", capacity: "800 ml", cap: "Dual-opening Sport Lid", insulation: "Copper-coated Vacuum" }
+    id: "kitchen-1",
+    name: "Ortex Premium Manual Juicer",
+    category: "drinkware",
+    image: "/products/kitchen/kitchen-(1).jpeg",
+    desc: "Made of high-quality plastic and stainless steel. Does not require electricity. Detachable parts for easy manual wash.",
+    specs: {"pages":"2 of 40","power":"None (Manual)","masterPack":"48 pcs"}
   },
-
-  // 4. OEM Custom Sourcing
+  {
+    id: "kitchen-30",
+    name: "Ortex Nano Juicer & Vibration Pad",
+    category: "drinkware",
+    image: "/products/kitchen/kitchen-(30).jpeg",
+    desc: "Compact manual juice extractor and shock-absorbing non-slip washing machine vibration pads.",
+    specs: {"pages":"31 of 40","options":"Nano Juicer / Aluminum Juicer / Vibration Pad"}
+  },
+  {
+    id: "kitchen-31",
+    name: "Ortex Gas Trolley & Hand Blender",
+    category: "drinkware",
+    image: "/products/kitchen/kitchen-(31).jpeg",
+    desc: "Heavy-duty gas cylinder trolley wheels and manual gear-operated hand food blender.",
+    specs: {"pages":"32 of 40","options":"Square Trolley / Round Trolley / Manual Blender"}
+  },
+  {
+    id: "kitchen-26",
+    name: "Ortex Soap & Liquid Dispenser (Cleanwave)",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(26).jpeg",
+    desc: "Multi-purpose liquid dispenser with built-in sponge holder. Diamond dishwasher, 3-in-1, and 2-in-1 models.",
+    specs: {"pages":"27 of 40","types":"Cleanwave / Diamond / 3-in-1 / 2-in-1"}
+  },
+  {
+    id: "kitchen-28",
+    name: "Ortex Matka Stand & Cleaning Wiper",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(28).jpeg",
+    desc: "Heavy-duty clay pot (Matka) stand and dynamic cleaning floor wiper. Ring, Heavy, and Unique matka stands.",
+    specs: {"pages":"29 of 40","items":"Matka Stand (Handi/Heavy/Unique), Floor Wiper"}
+  },
+  {
+    id: "kitchen-37",
+    name: "Ortex Folding Clothe Stand Series",
+    category: "home-storage",
+    image: "/products/kitchen/kitchen-(37).jpeg",
+    desc: "Folding laundry stands in plastic and stainless steel. Umbrella and regular multi-tier designs.",
+    specs: {"pages":"38 of 40","materials":"Stainless Steel & Premium Plastic"}
+  },
   {
     id: "oem-engraved-flask",
-    name: "Laser-Engraved Corporate Flasks",
+    name: "Laser-Engraved Corporate Gift Ware",
     category: "oem",
     image: "/products/WhatsApp Image 2025-12-30 at 15.46.23.jpeg",
-    desc: "Premium corporate gifting collection. High-fidelity fiber laser engraving for sharp logo details.",
-    specs: { minOrder: "500 pcs", method: "Laser Fiber Engraving", leadTime: "15 Days", logoFormat: "AI / CAD / PDF" }
+    desc: "Premium B2B corporate gifting collections. Fiber laser engraving for sharp, permanent logos and brand text.",
+    specs: {"minOrder":"500 pcs","method":"Fiber Laser Engraving","formats":"AI / CAD / PDF"}
   },
   {
     id: "oem-powder-mug",
-    name: "Custom Powder-Coated Mugs",
+    name: "Custom Colored Plastics & Steel Moldings",
     category: "oem",
     image: "/products/WhatsApp Image 2025-12-30 at 15.47.17.jpeg",
-    desc: "Premium sweat-free powder coat in custom Pantone shades. High resistance to peeling and scratching.",
-    specs: { minOrder: "1,000 pcs", customization: "Pantone Color Match", coatingType: "Duracoat Powder", logo: "Silk Screen / Laser" }
+    desc: "Custom color injection moldings and powder coatings matched exactly to corporate Pantone shades.",
+    specs: {"minOrder":"1000 pcs","customization":"Pantone Color Match","coating":"Duracoat Powder"}
   },
   {
     id: "oem-logo-bottle",
-    name: "Custom Logo Embossed Bottles",
+    name: "Custom Embossed Plastic & Metal Ware",
     category: "oem",
     image: "/products/WhatsApp Image 2025-12-30 at 15.47.20.jpeg",
-    desc: "OEM custom tooling to emboss brand emblems directly into the metal mold. Premium relief detail.",
-    specs: { minOrder: "2,000 pcs", tooling: "Custom Mold Tooling", designAssistance: "CAD Blueprints Provided", testing: "FDA Approved Mold" }
+    desc: "OEM custom tooling to emboss brand emblems directly into plastic and metal molds.",
+    specs: {"minOrder":"2000 pcs","tooling":"Custom Mold Tooling","design":"CAD Blueprints Provided"}
   },
   {
     id: "oem-promo-tumbler",
-    name: "Bespoke Retail Brand Tumblers",
+    name: "Bespoke Branding & Package Gifting",
     category: "oem",
     image: "/products/WhatsApp Image 2025-12-30 at 15.47.21.jpeg",
-    desc: "Complete private labeling and retail packaging solutions (custom printed cylinders/boxes) for brands.",
-    specs: { minOrder: "1,000 pcs", packageType: "Rigid Cardboard Tubes", customInsert: "Instruction Cards", barcoding: "UPC / EAN Printing" }
+    desc: "Complete private labeling and retail packaging solutions (custom printed gift cylinders and boxes).",
+    specs: {"minOrder":"1000 pcs","packaging":"Rigid Cardboard Tubes","codes":"UPC / EAN Printing"}
   },
-  // 5. Drinkware
-  { id: "kitchen-1",  name: "Slim Square Frosted Insulated Bottle — 6 Colours", category: "drinkware", image: "/products/kitchen/kitchen-(1).jpeg", desc: "Elegant square-profile frosted insulated bottles available in 6 pastel shades. Double-walled construction keeps beverages at the ideal temperature. Perfect for retail gifting and branded B2B orders.", specs: {} },
-  { id: "kitchen-2",  name: "FROSTY Square Slim Insulated Bottle Collection", category: "drinkware", image: "/products/kitchen/kitchen-(2).jpeg", desc: "The FROSTY branded slim square bottle in 6 soft pastel colourways. Lightweight, leak-proof, and ideal for daily hydration. Available for custom private label and volume orders.", specs: {} },
-  { id: "kitchen-17", name: "Insulated Mug with Angular Handle — Set of 3", category: "drinkware", image: "/products/kitchen/kitchen-(17).jpeg", desc: "Set of 3 double-walled stainless steel mugs in teal, purple, and grey with a textured matte exterior and a flat close-fit lid. Angular handle for a premium grip.", specs: {} },
-  { id: "kitchen-15", name: "Flip-Lid Insulated Café Mug (White & Navy)", category: "drinkware", image: "/products/kitchen/kitchen-(15).jpeg", desc: "Compact cylindrical stainless steel mug with a two-tone white and dark navy finish. Flip-open lid and side handle — ideal for café use, office environments, and branded gifting.", specs: {} },
-
-  // 6. Lunch Boxes & Tiffins
-  { id: "kitchen-6",  name: "Double-Layer Stainless Steel Bento Box — Lifestyle", category: "lunch-boxes", image: "/products/kitchen/kitchen-(6).jpeg", desc: "Premium two-tier stainless steel bento box with a clear divided lid and side latch clasps. Available in teal, pink, and lavender. Shown filled with fresh fruit — ideal for schools, offices, and hospitality.", specs: {} },
-  { id: "kitchen-9",  name: "Single-Layer Stainless Steel Lunch Box (Teal)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(9).jpeg", desc: "Sleek single-compartment stainless steel lunch box in vivid teal with a smoked hinged lid and push-button latch. Lightweight, hygienic, and built for daily commercial use.", specs: {} },
-  { id: "kitchen-10", name: "Double-Layer Stainless Steel Lunch Box with Handle", category: "lunch-boxes", image: "/products/kitchen/kitchen-(10).jpeg", desc: "Two-tier stainless steel lunch box in bright teal with a carry handle, smoked clear lid, and side clip latch. Compact and stackable — suited for school canteens and meal-prep services.", specs: {} },
-  { id: "kitchen-14", name: "Stainless Steel Divided Bento Box Set (Blue & Pink)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(14).jpeg", desc: "Set of two stainless steel divided bento boxes — navy blue and pink — with yellow and white clip latches respectively. Includes spoon and chopsticks. Ideal for Asian-style meal service and corporate gifting.", specs: {} },
-  { id: "kitchen-13", name: "Stainless Steel Divided Serving Tray (Pink)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(13).jpeg", desc: "Flat wide rectangular stainless steel tray with 3 divided compartments in a pink plastic frame with white side clips. Perfect for canteen meal service, school catering, and institutional supply.", specs: {} },
-  { id: "kitchen-11", name: "Stainless Steel Lunch Box with Clip-Lock Lid (Pink)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(11).jpeg", desc: "Single-layer stainless steel tiffin box with a brushed silver body and a pink clip-lock plastic lid. Minimalist and hygienic — well-suited for B2B canteen and food-service supply.", specs: {} },
-  { id: "kitchen-12", name: "Double-Layer Square Lunch Box (Mint Green)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(12).jpeg", desc: "Two-tier square plastic lunch box in soft mint green with a charcoal lid and side latch. Includes a matching black spoon. Compact, modern, and ideal for school and office meal kits.", specs: {} },
-  { id: "kitchen-7",  name: "Double-Stack Compact Plastic Lunch Box", category: "lunch-boxes", image: "/products/kitchen/kitchen-(7).jpeg", desc: "Two-tier square plastic lunch boxes in olive green and coral with a charcoal locking band and clear top lid. Built-in cutlery slot — suitable for meal-prep and institutional supply chains.", specs: {} },
-  { id: "kitchen-8",  name: "Two-Tier Pastel Bento Box with Clips", category: "lunch-boxes", image: "/products/kitchen/kitchen-(8).jpeg", desc: "Stacked rectangular lunch containers in soft pink and sage green with transparent lids and yellow locking clips. Includes a white fork. Ideal for gift kits and lifestyle retail.", specs: {} },
-  { id: "kitchen-5",  name: "Colour Plastic Lunch Box Set — 3-Piece", category: "lunch-boxes", image: "/products/kitchen/kitchen-(5).jpeg", desc: "Three-piece rectangular lunch box set in coral, teal, and white. Includes a sauce container and fork/spoon utensils. Clean, minimal design suited for canteen and office meal-kit programs.", specs: {} },
-  { id: "kitchen-3",  name: "Hungry Kids Lunch Box Set (Purple)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(3).jpeg", desc: "Playful kids-oriented bento set in lavender — includes a divided square container with a clear lid, a matching tumbler with carry strap, and a fork/spoon set. Great for school supply programs.", specs: {} },
-  { id: "kitchen-4",  name: "Hungry Kids Lunch Box Set (Peach/Coral)", category: "lunch-boxes", image: "/products/kitchen/kitchen-(4).jpeg", desc: "Bright peach/coral edition of the Hungry kids bento set — divided container, printed tumbler, and spork. Fun, casual style ideal for children's retail and institutional gifting.", specs: {} },
-
-  // 7. Food Storage
-  { id: "kitchen-37", name: "Marvella Multipurpose Condiment Set — With Packaging", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(37).jpeg", desc: "The Marvella 4-piece rotating round condiment set in teal and coral, shown with retail packaging boxes. Three individual bowls with clear lids on a handled carrier tray — ideal for branded gifting and retail.", specs: {} },
-  { id: "kitchen-33", name: "Vintage House Coffee, Tea & Sugar Canister Set", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(33).jpeg", desc: "Set of 3 cylindrical kitchen canisters in pastel yellow and powder blue with black lids, labelled Coffee, Tea, and Sugar. Presented in a gift box — ideal for retail, corporate gifting, and hospitality kits.", specs: {} },
-  { id: "kitchen-35", name: "Vintage House Classic White Canister Set", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(35).jpeg", desc: "Elegant set of 3 white/off-white cylindrical canisters with grey metallic lids, labelled Sugar, Tea, and Coffee. Gift-box presentation — a premium corporate gifting and hospitality product.", specs: {} },
-  { id: "kitchen-19", name: "Revolving Masala / Spice Organiser Box (Teal)", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(19).jpeg", desc: "Round flat circular spice box in modern teal with a clear acrylic lid and central knob. Features 7 pie-shaped internal compartments — a functional and aesthetically premium masala organiser for home and commercial kitchens.", specs: {} },
-  { id: "kitchen-36", name: "Marvella Round Condiment Serving Set", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(36).jpeg", desc: "Marvella 4-piece rotating condiment tray with 3 round lidded bowls on a handled carrier. Available in teal and coral colourways — suitable for table service in restaurants, hotels, and catering.", specs: {} },
-  { id: "kitchen-20", name: "Marvella Clover Condiment Set with Glass Jars", category: "kitchen-accessories", image: "/products/kitchen/kitchen-(20).jpeg", desc: "Decorative 4-piece clover/flower-shaped tray holding three glass jars with silver lids. Available in pink and mint green — a premium gifting set for hospitality and retail environments.", specs: {} },
-  { id: "kitchen-30", name: "Nested Food Storage Container Set — 3 Sizes", category: "food-storage", image: "/products/kitchen/kitchen-(30).jpeg", desc: "Set of 3 graduated rounded-square containers (600ml, 1000ml, 1600ml) in mint green with dark green lids featuring a clear window. Nests for compact storage — great for B2B meal-prep kits.", specs: {} },
-  { id: "kitchen-31", name: "Stackable Nested Food Storage Set (Mint Green)", category: "food-storage", image: "/products/kitchen/kitchen-(31).jpeg", desc: "Matching mint green nested food storage set in three sizes, stacked neatly for display. Clean, minimalist design suited for retail gifting and commercial food-prep supply.", specs: {} },
-  { id: "kitchen-32", name: "Divided Dry Food Container Set with Coral Lids", category: "food-storage", image: "/products/kitchen/kitchen-(32).jpeg", desc: "Clear rectangular containers with coral snap-on lids — one double-partitioned and one large. Ideal for nuts, pulses, and dry goods. Suited for pantry retail programs and commercial supply.", specs: {} },
-  { id: "kitchen-34", name: "Airtight Premium Cherry Food Storage Set", category: "food-storage", image: "/products/kitchen/kitchen-(34).jpeg", desc: "Set of 3 clear rectangular containers with teal snap-on lids in varying sizes — two compact square and one large flat. Airtight seal for freshness — suitable for bulk food storage and retail.", specs: {} },
-  { id: "kitchen-29", name: "Multi-Compartment Fridge Organiser with Baskets", category: "food-storage", image: "/products/kitchen/kitchen-(29).jpeg", desc: "Large clear rectangular container with 3–4 removable slotted white inner baskets for herbs, vegetables, and produce. Designed for commercial refrigerator organisation in hotels and catering.", specs: {} },
-  { id: "kitchen-24", name: "Clear Food Storage Container Set with Colour Lids", category: "food-storage", image: "/products/kitchen/kitchen-(24).jpeg", desc: "Set of rectangular clear plastic containers with coloured ribbed lids (green, beige, maroon). Rounded corners, BPA-free — suitable for fruits, vegetables, and dry goods in retail and food-service.", specs: {} },
-  { id: "kitchen-28", name: "Rectangular Airtight Food Container Set", category: "food-storage", image: "/products/kitchen/kitchen-(28).jpeg", desc: "Clear rectangular containers with coloured ribbed snap-on lids, available in red, green, and beige. Airtight seal for grains and pulses — ideal for pantry organisation and bulk supply orders.", specs: {} },
-  { id: "kitchen-16", name: "Wide-Mouth Clear Kitchen Storage Canister", category: "food-storage", image: "/products/kitchen/kitchen-(16).jpeg", desc: "Tall cylindrical clear plastic canister with a dark brown screw-on lid. Transparent body for easy content visibility — a functional pantry storage item for commercial and institutional kitchens.", specs: {} },
-
-  // 8. Home Storage
-  { id: "kitchen-22", name: "Multi-Drawer Home Storage Tower", category: "home-storage", image: "/products/kitchen/kitchen-(22).jpeg", desc: "Tall plastic storage tower with 3–6 pull-out drawers in a black frame with grey textured drawer fronts. Versatile for home entrance, bedroom, and bathroom organisation. Available for bulk institutional supply.", specs: {} },
-  { id: "kitchen-26", name: "Rattan-Style 5-Drawer Storage Tower", category: "home-storage", image: "/products/kitchen/kitchen-(26).jpeg", desc: "Tall pull-out drawer cabinet with brown woven rattan-textured plastic drawers on an orange/tan upright frame. Elegant, rustic aesthetic suited for retail and home décor supply chains.", specs: {} },
-  { id: "kitchen-25", name: "4-Drawer Compact Colourful Storage Cabinet", category: "home-storage", image: "/products/kitchen/kitchen-(25).jpeg", desc: "Compact vertical plastic drawer cabinet with 4 colourful drawers (green, yellow, blue, red) in a black mosaic-textured frame. Ideal for offices, bedrooms, and educational institutions.", specs: {} },
-  { id: "kitchen-27", name: "4-Drawer Vibrant Plastic Drawer Rack", category: "home-storage", image: "/products/kitchen/kitchen-(27).jpeg", desc: "Slim plastic drawer rack with 4 bright individual drawers (yellow, lime green, pink, purple) on a white frame. Playful, vibrant design well-suited for children's rooms and retail gifting.", specs: {} },
-  { id: "kitchen-18", name: "Collapsible Telescoping Step Stool (Red & Black)", category: "home-storage", image: "/products/kitchen/kitchen-(18).jpeg", desc: "Tall cylindrical collapsible step stool with a black ribbed accordion body and a bold red top and base. Compact when folded — practical for commercial kitchens, warehouses, and institutional supply.", specs: {} },
-  { id: "kitchen-21", name: "Portable Collapsible Step Stool (Blue)", category: "home-storage", image: "/products/kitchen/kitchen-(21).jpeg", desc: "Cylindrical foldable telescoping step stool with a black lattice accordion body and a bright blue round seat. Lightweight and portable — ideal for retail and institutional environments.", specs: {} },
-  { id: "kitchen-23", name: "Foldable Heavy-Duty Step Stool (Green & Blue)", category: "home-storage", image: "/products/kitchen/kitchen-(23).jpeg", desc: "Large folding plastic step stool in bright green with blue side panels and hinged collapsible legs. 18\" height — suitable for commercial kitchens, warehouses, and institutional supply orders.", specs: {} },
-];
+  {
+    id: "new-prod-1784528728478-0",
+    name: "1l Steel Bottle",
+    category: "sports-bottles",
+    image: "/products/1L Steel bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"1L Steel bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728478-1",
+    name: "3 Compartment Lunch Box",
+    category: "lunch-boxes",
+    image: "/products/3 compartment lunch box.png",
+    desc: "Leak-proof multi-compartment lunch box. Keeps meals fresh and secure for office, school, or travel. Durable locking clips.",
+    specs: {"source":"New Catalog Upload","filename":"3 compartment lunch box.png"}
+  },
+  {
+    id: "new-prod-1784528728478-2",
+    name: "3 Compartment Plastic Lunch Box",
+    category: "lunch-boxes",
+    image: "/products/3 compartment plastic lunch box.png",
+    desc: "Leak-proof multi-compartment lunch box. Keeps meals fresh and secure for office, school, or travel. Durable locking clips.",
+    specs: {"source":"New Catalog Upload","filename":"3 compartment plastic lunch box.png"}
+  },
+  {
+    id: "new-prod-1784528728479-3",
+    name: "5 Set Lunch Box",
+    category: "lunch-boxes",
+    image: "/products/5 set lunch box.png",
+    desc: "Leak-proof multi-compartment lunch box. Keeps meals fresh and secure for office, school, or travel. Durable locking clips.",
+    specs: {"source":"New Catalog Upload","filename":"5 set lunch box.png"}
+  },
+  {
+    id: "new-prod-1784528728479-4",
+    name: "5 Set Lunch Box2",
+    category: "lunch-boxes",
+    image: "/products/5 set lunch box2.png",
+    desc: "Leak-proof multi-compartment lunch box. Keeps meals fresh and secure for office, school, or travel. Durable locking clips.",
+    specs: {"source":"New Catalog Upload","filename":"5 set lunch box2.png"}
+  },
+  {
+    id: "new-prod-1784528728479-5",
+    name: "HelloDream Tritan Sports Water Bottle",
+    category: "sports-bottles",
+    image: "/products/ChatGPT Image Mar 3, 2026, 09_37_14 PM.png",
+    desc: "Premium Tritan sports water bottle with measurement markings, leakproof cap and carry loop.",
+    specs: {"source":"New Catalog Upload","filename":"ChatGPT Image Mar 3, 2026, 09_37_14 PM.png"}
+  },
+  {
+    id: "new-prod-1784528728479-6",
+    name: "Circular Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Circular Water Bottle.jpg",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Circular Water Bottle.jpg"}
+  },
+  {
+    id: "new-prod-1784528728479-7",
+    name: "Coffe Mug",
+    category: "travel-mugs",
+    image: "/products/Coffe mug.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Coffe mug.png"}
+  },
+  {
+    id: "new-prod-1784528728479-8",
+    name: "Coffee Mug 300ml",
+    category: "travel-mugs",
+    image: "/products/Coffee Mug 300ml.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Coffee Mug 300ml.png"}
+  },
+  {
+    id: "new-prod-1784528728479-9",
+    name: "Coffee Mug 400ml With Lid",
+    category: "travel-mugs",
+    image: "/products/coffee mug 400ml with lid.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"coffee mug 400ml with lid.png"}
+  },
+  {
+    id: "new-prod-1784528728479-10",
+    name: "Coffee Mug With Lid",
+    category: "travel-mugs",
+    image: "/products/cOFFEE MUG WITH LID.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"cOFFEE MUG WITH LID.png"}
+  },
+  {
+    id: "new-prod-1784528728479-11",
+    name: "Coffee Mug3",
+    category: "travel-mugs",
+    image: "/products/coffee mug3.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"coffee mug3.png"}
+  },
+  {
+    id: "new-prod-1784528728479-12",
+    name: "Coffee Mug4",
+    category: "travel-mugs",
+    image: "/products/Coffee mug4.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Coffee mug4.png"}
+  },
+  {
+    id: "new-prod-1784528728479-13",
+    name: "Coffee Mug5",
+    category: "travel-mugs",
+    image: "/products/Coffee mug5.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Coffee mug5.png"}
+  },
+  {
+    id: "new-prod-1784528728479-14",
+    name: "Coffee Mug6",
+    category: "travel-mugs",
+    image: "/products/Coffee mug6.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Coffee mug6.png"}
+  },
+  {
+    id: "new-prod-1784528728479-15",
+    name: "Cool And Cool 1000ml Red And Black Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Cool and Cool 1000ml red and black water bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Cool and Cool 1000ml red and black water bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728479-16",
+    name: "Cool And Cool 1000ml Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Cool and Cool 1000ml water bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Cool and Cool 1000ml water bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728479-17",
+    name: "Cool And Cool Water Bottle 500ml",
+    category: "sports-bottles",
+    image: "/products/Cool and cool water bottle 500ml.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Cool and cool water bottle 500ml.png"}
+  },
+  {
+    id: "new-prod-1784528728479-18",
+    name: "Cool Water Bottle 1000ml Mehroon",
+    category: "sports-bottles",
+    image: "/products/cool water bottle 1000ml mehroon.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"cool water bottle 1000ml mehroon.png"}
+  },
+  {
+    id: "new-prod-1784528728479-19",
+    name: "Dimond Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Dimond Water Bottle.jpg",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Dimond Water Bottle.jpg"}
+  },
+  {
+    id: "new-prod-1784528728479-20",
+    name: "Dry Fruit Container",
+    category: "food-storage",
+    image: "/products/dry fruit container.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"dry fruit container.png"}
+  },
+  {
+    id: "new-prod-1784528728479-21",
+    name: "Glass",
+    category: "travel-mugs",
+    image: "/products/Glass.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Glass.png"}
+  },
+  {
+    id: "new-prod-1784528728479-22",
+    name: "Gym Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Gym water bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Gym water bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728479-23",
+    name: "Jug2",
+    category: "vacuum-flasks",
+    image: "/products/jUG2.png",
+    desc: "High-retention thermal water flask / jug. Features premium insulation to keep beverages hot or cold for hours.",
+    specs: {"source":"New Catalog Upload","filename":"jUG2.png"}
+  },
+  {
+    id: "new-prod-1784528728479-24",
+    name: "Jug4",
+    category: "vacuum-flasks",
+    image: "/products/Jug4.png",
+    desc: "High-retention thermal water flask / jug. Features premium insulation to keep beverages hot or cold for hours.",
+    specs: {"source":"New Catalog Upload","filename":"Jug4.png"}
+  },
+  {
+    id: "new-prod-1784528728480-25",
+    name: "Kids Water Bottle",
+    category: "sports-bottles",
+    image: "/products/kids water bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"kids water bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728480-26",
+    name: "Lunch Box With Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Lunch box with water bottle.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Lunch box with water bottle.png"}
+  },
+  {
+    id: "new-prod-1784528728480-27",
+    name: "Lunch Box With Water Bottle2",
+    category: "sports-bottles",
+    image: "/products/Lunch box with water bottle2.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Lunch box with water bottle2.png"}
+  },
+  {
+    id: "new-prod-1784528728480-28",
+    name: "Lunch Box With Water Bottle3",
+    category: "sports-bottles",
+    image: "/products/lunch box with water bottle3.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"lunch box with water bottle3.png"}
+  },
+  {
+    id: "new-prod-1784528728480-29",
+    name: "Lunch Box1",
+    category: "lunch-boxes",
+    image: "/products/Lunch Box1.png",
+    desc: "Leak-proof multi-compartment lunch box. Keeps meals fresh and secure for office, school, or travel. Durable locking clips.",
+    specs: {"source":"New Catalog Upload","filename":"Lunch Box1.png"}
+  },
+  {
+    id: "new-prod-1784528728480-30",
+    name: "Modern Shoes Rack",
+    category: "home-storage",
+    image: "/products/modern shoes rack.png",
+    desc: "Multi-purpose home and office organization utility. Durable structure built for reliable storage and clean space organization.",
+    specs: {"source":"New Catalog Upload","filename":"modern shoes rack.png"}
+  },
+  {
+    id: "new-prod-1784528728480-31",
+    name: "Motivational Water Bottle 6",
+    category: "sports-bottles",
+    image: "/products/Motivational water bottle 6.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Motivational water bottle 6.png"}
+  },
+  {
+    id: "new-prod-1784528728480-32",
+    name: "Motivational Water Bottle2",
+    category: "sports-bottles",
+    image: "/products/Motivational water bottle2.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Motivational water bottle2.png"}
+  },
+  {
+    id: "new-prod-1784528728480-33",
+    name: "Mug3",
+    category: "travel-mugs",
+    image: "/products/Mug3.png",
+    desc: "Premium B2B travel cup / coffee mug. Built from high-quality food-grade materials. Elegant design suited for corporate branding and wholesale supply.",
+    specs: {"source":"New Catalog Upload","filename":"Mug3.png"}
+  },
+  {
+    id: "new-prod-1784528728480-34",
+    name: "Oil Dispenser",
+    category: "home-storage",
+    image: "/products/Oil Dispenser.png",
+    desc: "Multi-purpose home and office organization utility. Durable structure built for reliable storage and clean space organization.",
+    specs: {"source":"New Catalog Upload","filename":"Oil Dispenser.png"}
+  },
+  {
+    id: "new-prod-1784528728480-35",
+    name: "Round Frosty Water Bottle",
+    category: "sports-bottles",
+    image: "/products/Round Frosty Water Bottle.jpg",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Round Frosty Water Bottle.jpg"}
+  },
+  {
+    id: "new-prod-1784528728480-36",
+    name: "Set Of 2 Container 1200ml",
+    category: "food-storage",
+    image: "/products/Set of 2 container 1200ml.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"Set of 2 container 1200ml.png"}
+  },
+  {
+    id: "new-prod-1784528728480-37",
+    name: "Set Of 2 Transparent Container",
+    category: "food-storage",
+    image: "/products/SET OF 2 Transparent container.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"SET OF 2 Transparent container.png"}
+  },
+  {
+    id: "new-prod-1784528728480-38",
+    name: "Set Of 3 Container",
+    category: "food-storage",
+    image: "/products/set of 3 container.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"set of 3 container.png"}
+  },
+  {
+    id: "new-prod-1784528728480-39",
+    name: "Set Of 3 Transparent Container 1200ml",
+    category: "food-storage",
+    image: "/products/Set of 3 transparent container 1200ml.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"Set of 3 transparent container 1200ml.png"}
+  },
+  {
+    id: "new-prod-1784528728480-40",
+    name: "Square Water Bottle1",
+    category: "sports-bottles",
+    image: "/products/Square Water bottle1.jpeg",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Square Water bottle1.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728480-41",
+    name: "Storage 4compartment",
+    category: "food-storage",
+    image: "/products/Storage 4compartment.png",
+    desc: "Airtight food storage container. Stackable, space-saving nested design to keep dry goods fresh and pantry organized.",
+    specs: {"source":"New Catalog Upload","filename":"Storage 4compartment.png"}
+  },
+  {
+    id: "new-prod-1784528728480-42",
+    name: "Untitled",
+    category: "kitchen-accessories",
+    image: "/products/Untitled.jpg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"Untitled.jpg"}
+  },
+  {
+    id: "new-prod-1784528728480-43",
+    name: "Water Bottle11",
+    category: "sports-bottles",
+    image: "/products/water bottle11.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"water bottle11.png"}
+  },
+  {
+    id: "new-prod-1784528728480-44",
+    name: "Water Bottle2",
+    category: "sports-bottles",
+    image: "/products/Water bottle2.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"Water bottle2.png"}
+  },
+  {
+    id: "new-prod-1784528728480-45",
+    name: "Water Bottle3",
+    category: "sports-bottles",
+    image: "/products/water bottle3.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"water bottle3.png"}
+  },
+  {
+    id: "new-prod-1784528728481-46",
+    name: "Water Bottle4",
+    category: "sports-bottles",
+    image: "/products/water bottle4.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"water bottle4.png"}
+  },
+  {
+    id: "new-prod-1784528728481-47",
+    name: "Water Bottle8",
+    category: "sports-bottles",
+    image: "/products/water bottle8.png",
+    desc: "Heavy-duty hydration sports bottle. Condensation-free outer wall, durable build, leak-proof cap. Perfect for gym, office, or retail sale.",
+    specs: {"source":"New Catalog Upload","filename":"water bottle8.png"}
+  },
+  {
+    id: "new-prod-1784528728481-48",
+    name: "Water Dispensor",
+    category: "home-storage",
+    image: "/products/water dispensor.png",
+    desc: "Multi-purpose home and office organization utility. Durable structure built for reliable storage and clean space organization.",
+    specs: {"source":"New Catalog Upload","filename":"water dispensor.png"}
+  },
+  {
+    id: "new-prod-1784528728481-49",
+    name: "Ortex Swift manual Dori Chopper",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.20 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.20 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-50",
+    name: "Ortex Turbo Press-Down Push Chopper",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.21 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.21 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-51",
+    name: "Ortex SpinFit Revolving Masala Organizer",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.25 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.25 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-52",
+    name: "Ortex Festive Marvela Dry Fruit Tray",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.29 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.29 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-53",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.29 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.29 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-54",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.30 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.30 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-55",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.31 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.31 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-56",
+    name: "Ortex ChipMaster French Fry Potato Cutter",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.33 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.33 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-57",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.34 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.34 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-58",
+    name: "Ortex SilkPour Leakproof Oil Bottle",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.34 PM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.34 PM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-59",
+    name: "Ortex Clover Condiment Gifting Tray Set",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.34 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.34 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-60",
+    name: "Ortex Rajwadi Antique Spiced Jar Set",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.35 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.35 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-61",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.35 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.35 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-62",
+    name: "Ortex Swift manual Dori Chopper 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-19 at 12.00.37 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-19 at 12.00.37 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-63",
+    name: "Ortex Turbo Press-Down Push Chopper 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.15.59 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.15.59 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-64",
+    name: "Ortex SpinFit Revolving Masala Organizer 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.47.21 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.47.21 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-65",
+    name: "Ortex Festive Marvela Dry Fruit Tray 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.47.32 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.47.32 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-66",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.47.32 PM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.47.32 PM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-67",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.47.32 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.47.32 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-68",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 3.47.33 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 3.47.33 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-69",
+    name: "Ortex ChipMaster French Fry Potato Cutter 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 5.41.59 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 5.41.59 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-70",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 5.42.00 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 5.42.00 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-71",
+    name: "Ortex SilkPour Leakproof Oil Bottle 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 5.42.01 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 5.42.01 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728482-72",
+    name: "Ortex Clover Condiment Gifting Tray Set 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 5.42.01 PM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 5.42.01 PM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-73",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2025-12-30 at 5.42.03 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2025-12-30 at 5.42.03 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-74",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 2",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 10.01.34 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 10.01.34 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-75",
+    name: "Ortex Swift manual Dori Chopper 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 10.01.34 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 10.01.34 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-76",
+    name: "Ortex Turbo Press-Down Push Chopper 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 10.09.06 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 10.09.06 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-77",
+    name: "Ortex SpinFit Revolving Masala Organizer 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 2.24.55 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 2.24.55 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-78",
+    name: "Ortex Festive Marvela Dry Fruit Tray 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 2.25.20 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 2.25.20 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-79",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 2.25.20 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 2.25.20 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-80",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 2.44.52 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 2.44.52 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-81",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 2.50.32 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 2.50.32 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-82",
+    name: "Ortex ChipMaster French Fry Potato Cutter 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 3.22.34 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 3.22.34 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-83",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 3.22.49 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 3.22.49 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-84",
+    name: "Ortex SilkPour Leakproof Oil Bottle 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 3.22.57 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 3.22.57 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-85",
+    name: "Ortex Clover Condiment Gifting Tray Set 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-09 at 3.23.18 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-09 at 3.23.18 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-86",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-16 at 12.06.12 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-16 at 12.06.12 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-87",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 3",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-16 at 12.32.39 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-16 at 12.32.39 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-88",
+    name: "Ortex Swift manual Dori Chopper 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-16 at 12.32.39 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-16 at 12.32.39 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-89",
+    name: "Ortex Turbo Press-Down Push Chopper 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-01-16 at 12.32.40 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-01-16 at 12.32.40 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-90",
+    name: "Ortex SpinFit Revolving Masala Organizer 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.00.46 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.00.46 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-91",
+    name: "Ortex Festive Marvela Dry Fruit Tray 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.00.48 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.00.48 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-92",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.00.48 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.00.48 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728483-93",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.00.48 AM (3).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.00.48 AM (3).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-94",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.00.49 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.00.49 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-95",
+    name: "Ortex ChipMaster French Fry Potato Cutter 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.04 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.04 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-96",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.05 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.05 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-97",
+    name: "Ortex SilkPour Leakproof Oil Bottle 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.07 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.07 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-98",
+    name: "Ortex Clover Condiment Gifting Tray Set 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.08 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.08 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-99",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.09 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.09 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-100",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 4",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.09 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.09 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-101",
+    name: "Ortex Swift manual Dori Chopper 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.09 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.09 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-102",
+    name: "Ortex Turbo Press-Down Push Chopper 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.10 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.10 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-103",
+    name: "Ortex SpinFit Revolving Masala Organizer 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.10 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.10 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-104",
+    name: "Ortex Festive Marvela Dry Fruit Tray 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.10 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.10 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-105",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.11 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.11 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-106",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.11 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.11 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-107",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.11 AM (3).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.11 AM (3).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-108",
+    name: "Ortex ChipMaster French Fry Potato Cutter 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.11 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.11 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-109",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.12 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.12 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-110",
+    name: "Ortex SilkPour Leakproof Oil Bottle 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.12 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.12 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-111",
+    name: "Ortex Clover Condiment Gifting Tray Set 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.12 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.12 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-112",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.03.14 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.03.14 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-113",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 5",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.26.56 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.26.56 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-114",
+    name: "Ortex Swift manual Dori Chopper 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.42.21 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.42.21 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-115",
+    name: "Ortex Turbo Press-Down Push Chopper 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 10.42.22 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 10.42.22 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-116",
+    name: "Ortex SpinFit Revolving Masala Organizer 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 11.04.31 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 11.04.31 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728484-117",
+    name: "Ortex Festive Marvela Dry Fruit Tray 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 11.04.32 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 11.04.32 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-118",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 11.14.44 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 11.14.44 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-119",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 12.10.44 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 12.10.44 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-120",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 12.10.44 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 12.10.44 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-121",
+    name: "Ortex ChipMaster French Fry Potato Cutter 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-15 at 12.10.45 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-15 at 12.10.45 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-122",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.14 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.14 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-123",
+    name: "Ortex SilkPour Leakproof Oil Bottle 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.14 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.14 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-124",
+    name: "Ortex Clover Condiment Gifting Tray Set 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.15 AM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.15 AM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-125",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.15 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.15 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-126",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 6",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.16 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.16 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-127",
+    name: "Ortex Swift manual Dori Chopper 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 10.55.16 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 10.55.16 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-128",
+    name: "Ortex Turbo Press-Down Push Chopper 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.01 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.01 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-129",
+    name: "Ortex SpinFit Revolving Masala Organizer 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.01 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.01 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-130",
+    name: "Ortex Festive Marvela Dry Fruit Tray 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.02 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.02 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-131",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.03 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.03 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-132",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.03 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.03 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-133",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-16 at 9.34.04 AM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-16 at 9.34.04 AM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-134",
+    name: "Ortex ChipMaster French Fry Potato Cutter 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.45.14 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.45.14 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-135",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.45.23 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.45.23 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-136",
+    name: "Ortex SilkPour Leakproof Oil Bottle 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.45.30 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.45.30 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-137",
+    name: "Ortex Clover Condiment Gifting Tray Set 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.45.39 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.45.39 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-138",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.45.48 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.45.48 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-139",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 7",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-25 at 11.46.21 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-25 at 11.46.21 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-140",
+    name: "Ortex Swift manual Dori Chopper 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-26 at 4.41.34 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-26 at 4.41.34 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728485-141",
+    name: "Ortex Turbo Press-Down Push Chopper 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-26 at 4.53.31 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-26 at 4.53.31 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-142",
+    name: "Ortex SpinFit Revolving Masala Organizer 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-26 at 4.53.35 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-26 at 4.53.35 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-143",
+    name: "Ortex Festive Marvela Dry Fruit Tray 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-02-26 at 5.25.20 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-02-26 at 5.25.20 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-144",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 10.08.50 AM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 10.08.50 AM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-145",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.08.04 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.08.04 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-146",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.08.05 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.08.05 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-147",
+    name: "Ortex ChipMaster French Fry Potato Cutter 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.08.05 PM (2).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.08.05 PM (2).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-148",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.08.05 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.08.05 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-149",
+    name: "Ortex SilkPour Leakproof Oil Bottle 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.08.07 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.08.07 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-150",
+    name: "Ortex Clover Condiment Gifting Tray Set 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.37 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.37 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-151",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.50 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.50 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-152",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 8",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.55 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.55 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-153",
+    name: "Ortex Swift manual Dori Chopper 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.56 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.56 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-154",
+    name: "Ortex Turbo Press-Down Push Chopper 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.58 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.58 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-155",
+    name: "Ortex SpinFit Revolving Masala Organizer 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.09.58 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.09.58 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-156",
+    name: "Ortex Festive Marvela Dry Fruit Tray 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.19.57 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.19.57 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-157",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.19.58 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.19.58 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-158",
+    name: "Ortex FlowControl Indie Oil Dispenser Bottle 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.32.52 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.32.52 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-159",
+    name: "Ortex SiphonPro Steel Liquid Extraction Pump 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 12.59.54 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 12.59.54 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-160",
+    name: "Ortex ChipMaster French Fry Potato Cutter 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.33 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.33 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-161",
+    name: "Ortex ChilliMince Dry Fruit Mincer Tool 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.33 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.33 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-162",
+    name: "Ortex SilkPour Leakproof Oil Bottle 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.34 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.34 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728486-163",
+    name: "Ortex Clover Condiment Gifting Tray Set 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.35 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.35 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-164",
+    name: "Ortex Rajwadi Antique Spiced Jar Set 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.36 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.36 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-165",
+    name: "Ortex Vintage Canister Coffee Tea Sugar Set 9",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.36 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.36 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-166",
+    name: "Ortex Swift manual Dori Chopper 10",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.37 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.37 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-167",
+    name: "Ortex Turbo Press-Down Push Chopper 10",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.39 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.39 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-168",
+    name: "Ortex SpinFit Revolving Masala Organizer 10",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.39 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.39 PM.jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-169",
+    name: "Ortex Festive Marvela Dry Fruit Tray 10",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.40 PM (1).jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.40 PM (1).jpeg"}
+  },
+  {
+    id: "new-prod-1784528728487-170",
+    name: "Ortex NicerSlice Multi Veg Cutter & Slicer 10",
+    category: "kitchen-accessories",
+    image: "/products/WhatsApp Image 2026-03-01 at 4.54.40 PM.jpeg",
+    desc: "Manual kitchenware tool. Designed for efficient vegetable prep, chopping, cutting, or food serving. High-grade construction.",
+    specs: {"source":"New Catalog Upload","filename":"WhatsApp Image 2026-03-01 at 4.54.40 PM.jpeg"}
+  }
+];;
 
 const CATEGORIES = [
   { id: "all", name: "All Products" },
-  { id: "travel-mugs", name: "Travel Mugs" },
-  { id: "vacuum-flasks", name: "Vacuum Flasks" },
-  { id: "sports-bottles", name: "Sports Bottles" },
-  { id: "oem", name: "Custom OEM" },
-  { id: "drinkware", name: "Drinkware" },
+  { id: "home-storage", name: "Modular Drawers" },
   { id: "lunch-boxes", name: "Lunch Boxes" },
-  { id: "food-storage", name: "Food Storage" },
-  { id: "kitchen-accessories", name: "Kitchen Accessories" },
-  { id: "home-storage", name: "Home Storage" }
+  { id: "food-storage", name: "Storage Containers" },
+  { id: "kitchen-accessories", name: "Choppers & Cutters" },
+  { id: "travel-mugs", name: "Coffee Mugs" },
+  { id: "sports-bottles", name: "Water Bottles" },
+  { id: "vacuum-flasks", name: "Water Jugs" },
+  { id: "drinkware", name: "Juicers & Blenders" },
+  { id: "oem", name: "Custom OEM" }
 ];
 
 export default function ProductsPage() {
@@ -385,7 +1886,7 @@ export default function ProductsPage() {
                     {/* Button */}
                     <button
                       onClick={(e) => { e.stopPropagation(); handleOpenQuote(product.name); }}
-                      className="w-full py-2.5 bg-white border border-primary text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+                      className="w-full py-2.5 bg-primary border border-primary text-white hover:bg-primary-dark hover:border-primary-dark rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
                     >
                       Request Quote
                     </button>

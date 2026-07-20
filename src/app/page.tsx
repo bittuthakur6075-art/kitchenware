@@ -103,12 +103,12 @@ export default function Home() {
       "/products/kitchen/kitchen-(21).jpeg"
     ];
     return {
-      "travel-mugs": travelMugsPool[dayOffset % travelMugsPool.length],
-      "vacuum-flasks": flasksPool[dayOffset % flasksPool.length],
-      "sports-bottles": sportsPool[dayOffset % sportsPool.length],
+      "travel-mugs": "/products/WhatsApp Image 2025-12-30 at 15.16.00 (1).jpeg",
+      "vacuum-flasks": "/products/WhatsApp Image 2025-12-26 at 4.24.04 PM.jpeg",
+      "sports-bottles": "/products/WhatsApp Image 2025-12-22 at 7.51.43 PM.jpeg",
       "oem": oemPool[dayOffset % oemPool.length],
       "lunch-boxes": lunchBoxesPool[dayOffset % lunchBoxesPool.length],
-      "food-storage": foodStoragePool[dayOffset % foodStoragePool.length],
+      "food-storage": "/products/kitchen/kitchen-(30).jpeg",
       "kitchen-accessories": accessoriesPool[dayOffset % accessoriesPool.length],
       "home-storage": homeStoragePool[dayOffset % homeStoragePool.length],
     };
@@ -140,58 +140,58 @@ export default function Home() {
   const categories = [
     {
       id: "travel-mugs",
-      title: "Insulated Travel Mugs",
-      desc: "Leakproof, double-walled travel tumblers and reusable office coffee mugs made with SUS 304 food-grade stainless steel.",
-      img: "/products/WhatsApp Image 2025-12-22 at 7.26.58 PM.jpeg",
+      title: "Insulated Coffee Mugs",
+      desc: "Double-walled stainless steel coffee mugs and insulated cups with secure lids for workspace and travel.",
+      img: "/products/WhatsApp Image 2025-12-30 at 15.16.00 (1).jpeg",
       slug: "/products#travel-mugs"
     },
     {
       id: "vacuum-flasks",
-      title: "Vacuum Insulated Flasks",
-      desc: "Classic double-walled thermal bottles offering hot and cold temperature retention for hours. condensation-free sleek surface.",
-      img: "/products/WhatsApp Image 2025-12-22 at 7.51.40 PM.jpeg",
+      title: "Water Jugs & Dispensers",
+      desc: "High-retention thermal water jugs and large capacity aqua jugs with dispenser taps.",
+      img: "/products/WhatsApp Image 2025-12-26 at 4.24.04 PM.jpeg",
       slug: "/products#vacuum-flasks"
     },
     {
       id: "sports-bottles",
-      title: "Rugged Sports Bottles",
-      desc: "Heavy-duty outdoor and gym flasks featuring premium carrying straps, powder-coat finishes, and high impact resistance.",
-      img: "/products/WhatsApp Image 2025-12-22 at 7.50.17 PM.jpeg",
+      title: "Insulated Water Bottles",
+      desc: "Durable sports flasks with powder-coated surfaces and leakproof lids for outdoor hydration.",
+      img: "/products/WhatsApp Image 2025-12-22 at 7.51.43 PM.jpeg",
       slug: "/products#sports-bottles"
+    },
+    {
+      id: "food-storage",
+      title: "Airtight Storage Containers",
+      desc: "Stackable nested pantry storage canisters and lock & seal food containers to preserve freshness.",
+      img: "/products/kitchen/kitchen-(30).jpeg",
+      slug: "/products#food-storage"
     },
     {
       id: "oem",
       title: "Custom OEM Branding",
-      desc: "Turnkey custom B2B production. Custom powder coating matching Pantone colors, laser logo engraving, and private label retail boxes.",
+      desc: "Turnkey B2B private label production, laser logo engraving, and bespoke retail packaging cylinders.",
       img: "/products/WhatsApp Image 2025-12-30 at 15.46.23.jpeg",
       slug: "/products#oem"
     },
     {
       id: "lunch-boxes",
       title: "Lunch Boxes & Bento Kits",
-      desc: "Leakproof, double-layer stainless steel and premium BPA-free plastic bento boxes with secure locks and custom compartments.",
-      img: "/products/kitchen/kitchen-(6).jpeg",
+      desc: "Airtight school and office bento boxes, double decor tiffins, and divided steel lunch sets.",
+      img: "/products/kitchen/kitchen-(15).jpeg",
       slug: "/products#lunch-boxes"
     },
     {
-      id: "food-storage",
-      title: "Food Storage Systems",
-      desc: "Graduated stackable nested food containers and airtight pantry storage boxes engineered to maximize shelf life and freshness.",
-      img: "/products/kitchen/kitchen-(30).jpeg",
-      slug: "/products#food-storage"
-    },
-    {
       id: "kitchen-accessories",
-      title: "Premium Kitchen Accessories",
-      desc: "Rotating condiment trays, Vintage House tea/sugar canisters, and masala boxes designed for modern canteens and home hospitality.",
-      img: "/products/kitchen/kitchen-(37).jpeg",
+      title: "Choppers & Kitchen Cutters",
+      desc: "Manual pull-string dori choppers, press push choppers, revolving masala boxes, dicers, and oil dispensers.",
+      img: "/products/kitchen/kitchen-(11).jpeg",
       slug: "/products#kitchen-accessories"
     },
     {
       id: "home-storage",
-      title: "Home Organization Towers",
-      desc: "Multi-drawer plastic storage towers and heavy-duty telescoping step stools designed for warehouses, canteens, and homes.",
-      img: "/products/kitchen/kitchen-(22).jpeg",
+      title: "Modular Drawers & Utility",
+      desc: "Premium multi-layer modular cabinets, study tables, mops, stools, and laundry stands for home organization.",
+      img: "/products/kitchen/kitchen-(2).jpeg",
       slug: "/products#home-storage"
     }
   ];
@@ -350,6 +350,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       {/* 4. Featured Product Categories */}
       <section className="bg-slate-50 py-20 md:py-28 border-y border-slate-100 lazy-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -358,23 +359,21 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16 space-y-6"
+            className="text-center max-w-3xl mx-auto mb-16 space-y-4"
           >
-            <div className="inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-primary/20 via-primary/5 to-transparent px-5 py-2 rounded-full border border-primary/20 shadow-sm">
-              <Star className="w-4 h-4 text-primary" />
-              <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                BULK KITCHENWARE COLLECTION
+            {/* Pill tag matching screenshot */}
+            <div className="inline-flex items-center justify-center space-x-1.5 bg-cyan-50/50 px-5 py-2 rounded-full border border-cyan-150 shadow-sm">
+              <span className="text-cyan-600 text-xs font-extrabold tracking-widest uppercase">
+                ☆ BULK KITCHENWARE COLLECTION ☆
               </span>
-              <Star className="w-4 h-4 text-primary" />
             </div>
             
             <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Explore Our Product <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">Categories</span>
-              <br />
-              <span className="font-serif italic font-medium text-slate-600 text-3xl sm:text-4xl mt-2 block">Made for Bulk Orders</span>
+              Explore Our Product <span className="text-[#00A8C6]">Categories</span>
+              <span className="font-serif italic font-medium text-slate-500 text-3xl sm:text-4xl mt-2 block tracking-wide">Made for Bulk Orders</span>
             </h2>
             
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-light">
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-normal">
               Explore our wide range of premium kitchenware products manufactured for wholesalers, distributors, retailers, hotels, restaurants, and corporate buyers. High quality, competitive pricing, and reliable bulk supply.
             </p>
           </motion.div>

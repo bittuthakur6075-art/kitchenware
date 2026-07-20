@@ -8,23 +8,32 @@ export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
-    // Show tooltip after 5 seconds to catch attention without being annoying
+    // Show tooltip after 5 seconds to catch attention
     const timer = setTimeout(() => {
       setShowTooltip(true);
     }, 5000);
 
-    // Hide tooltip automatically after 8 seconds
-    const hideTimer = setTimeout(() => {
-      setShowTooltip(false);
-    }, 13000);
-
     return () => {
       clearTimeout(timer);
-      clearTimeout(hideTimer);
     };
   }, []);
 
-  const whatsappUrl = "https://wa.me/919211947188?text=Hello%20Ortex%20Industries%20Pvt%20Ltd,%20I%20am%20interested%20in%20your%20B2B%20commercial%20kitchenware%20range.%20Could%20you%20please%20share%20your%20product%20catalog%20and%20MOQ%20pricing?";
+  useEffect(() => {
+    if (showTooltip) {
+      // Automatically close the tooltip 8 seconds after it opens
+      const timer = setTimeout(() => {
+        setShowTooltip(false);
+      }, 8000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [showTooltip]);
+
+  const handleDismiss = () => {
+    setShowTooltip(false);
+  };
+
+  const whatsappUrl = "https://wa.me/919211947188?text=Hi%20Ortex%20Industries%20%2C%20I%20am%20interested%20in%20your%20commercial%20kitchenware%20range%20for%20bulk%20ordering.%20Could%20you%20please%20share%20your%20latest%20product%20catalog%20and%20MOQ%20price%20list%3F";
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
@@ -35,14 +44,33 @@ export default function WhatsAppButton() {
             initial={{ opacity: 0, x: 20, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 20, scale: 0.9 }}
-            className="hidden sm:flex bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl items-center gap-2 border border-slate-800 max-w-xs text-xs font-medium"
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className="flex bg-[#0B132B] text-white px-5 py-3 rounded-full shadow-2xl items-center gap-3 border border-white/10 text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap"
           >
-            <span>💬 Chat with Sales for B2B Catalog</span>
-            <button
-              onClick={() => setShowTooltip(false)}
-              className="text-white/60 hover:text-white ml-1 p-0.5 rounded-full hover:bg-slate-800 transition-colors"
+            {/* Custom Chat Bubble with 3 Dots SVG Icon */}
+            <svg
+              className="w-4 h-4 text-white flex-shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              <X className="w-3.5 h-3.5" />
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <circle cx="8" cy="10" r="1" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none" />
+              <circle cx="16" cy="10" r="1" fill="currentColor" stroke="none" />
+            </svg>
+
+            <span className="leading-none select-none text-white/95 whitespace-nowrap">Ask about Bulk Pricing & Catalog</span>
+
+            <button
+              onClick={handleDismiss}
+              className="text-white/50 hover:text-white/90 ml-1 p-0.5 rounded-full hover:bg-white/10 transition-colors flex-shrink-0 cursor-pointer"
+              aria-label="Close message"
+            >
+              <X className="w-3.5 h-3.5" strokeWidth={2.5} />
             </button>
           </motion.div>
         )}
@@ -54,13 +82,13 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contact sales on WhatsApp"
-        className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all relative overflow-hidden group cursor-pointer"
-        whileHover={{ scale: 1.1 }}
+        className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white flex items-center justify-center shadow-xl transition-all relative overflow-hidden group cursor-pointer"
+        whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
       >
         {/* Pulsing ring */}
         <span className="absolute inset-0 rounded-full border-4 border-[#25D366]/40 animate-ping pointer-events-none" />
-        
+
         {/* Custom Whatsapp SVG icon */}
         <svg
           className="w-7 h-7 fill-current stroke-none"

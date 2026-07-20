@@ -13,10 +13,10 @@ export default function Footer() {
   };
 
   const productCategories = [
-    { name: "Insulated Travel Mugs", href: "/products#travel-mugs" },
-    { name: "Vacuum Insulated Flasks", href: "/products#vacuum-flasks" },
-    { name: "Rugged Sports Bottles", href: "/products#sports-bottles" },
-    { name: "Custom OEM Branding", href: "/products#oem" },
+    { name: "Insulated Coffee Mugs", href: "/products#travel-mugs" },
+    { name: "Water Jugs & Dispensers", href: "/products#vacuum-flasks" },
+    { name: "Insulated Water Bottles", href: "/products#sports-bottles" },
+    { name: "Custom OEM Sourcing", href: "/products#oem" },
   ];
 
   const quickLinks = [
